@@ -12,7 +12,7 @@
 
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Nicolás Debé" />
-  <meta property="og:title" content="Nicolás Debé · Cuento historias que importan" />
+  <meta property="og:title" content="Nicolás Debé · Voy, pregunto y lo cuento" />
   <meta property="og:description" content="Periodismo visual: investigo, escribo, pongo la voz y animo cada pieza. Cronista voluntario en la visita de León XIV a la Argentina." />
   <meta property="og:url" content="https://nicolasdebe.github.io/Cv-portfolio/" />
   <meta property="og:image" content="https://nicolasdebe.github.io/Cv-portfolio/media/nicolas-hero.jpg" />
@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
 
   <link rel="preload" as="image" href="media/nicolas-recorte.webp" />
-  <link rel="stylesheet" href="assets/css/style.css?v=8" />
+  <link rel="stylesheet" href="assets/css/style.css?v=11" />
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -40,6 +40,7 @@
       <a href="#contacto">Contacto</a>
       <a class="nav-svc" href="servicios.html">Servicios ↗</a>
     </div>
+    <a class="nav-svc-m m-only" href="servicios.html">Servicios</a>
   </nav>
 
   <!-- ===================================================================
@@ -51,9 +52,9 @@
         <p class="hero-kick tag">Nicolás Debé <span>—</span> Periodista en formación <span>—</span> Mendoza, Argentina</p>
 
         <h1 class="hero-title display" id="heroTitle">
-          <span class="l"><span>Cuento</span></span>
-          <span class="l"><span>historias</span></span>
-          <span class="l"><span>que <em>importan</em>.</span></span>
+          <span class="l"><span>Voy,</span></span>
+          <span class="l"><span>pregunto</span></span>
+          <span class="l"><span>y lo <em>cuento</em>.</span></span>
         </h1>
 
         <p class="hero-lede lede">
@@ -70,6 +71,17 @@
           </a>
           <a class="btn btn--ghost" href="https://wa.me/542613464301" target="_blank" rel="noopener"><span>Escribime</span></a>
         </div>
+
+        <!-- servicios: un fichero con una ficha por área -->
+        <nav class="fichero" aria-label="Servicios para marcas e instituciones">
+          <a class="fichero-t" href="servicios.html">Para tu marca o institución <span aria-hidden="true">→</span></a>
+        <ul class="fichero-ls">
+          <li><a class="ficha ficha--redes" href="redes.html"><i>01</i>Redes</a></li>
+          <li><a class="ficha ficha--prensa" href="prensa.html"><i>02</i>Prensa</a></li>
+          <li><a class="ficha ficha--web" href="web.html"><i>03</i>Web</a></li>
+          <li><a class="ficha ficha--ia" href="ia.html"><i>04</i>IA</a></li>
+        </ul>
+        </nav>
 
         <div class="hero-social" aria-label="Redes y contacto directo">
           <a class="social-ic" href="https://www.instagram.com/nicolasdebe_/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -104,14 +116,22 @@
   <header class="m-hero m-only" id="mtop">
     <div class="m-hero-top">
       <p class="hero-kick tag">Nicolás Debé <span>—</span> Periodista en formación</p>
-      <h1 class="m-hero-title display">Cuento historias que <em>importan</em>.</h1>
+      <h1 class="m-hero-title display">Voy, pregunto y lo <em>cuento</em>.</h1>
       <p class="m-hero-lede">Investigo, escribo, pongo la voz y animo cada pieza. Mendoza, 21 años, disponible part-time.</p>
       <a class="btn btn--main" href="#trabajo">
         <span>Ver mi trabajo
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg>
         </span>
       </a>
-      <a class="m-hero-svc tag" href="servicios.html">Servicios de redes sociales →</a>
+      <nav class="fichero" aria-label="Servicios para marcas e instituciones">
+        <a class="fichero-t" href="servicios.html">Para tu marca o institución <span aria-hidden="true">→</span></a>
+        <ul class="fichero-ls">
+        <li><a class="ficha ficha--redes" href="redes.html"><i>01</i>Redes</a></li>
+        <li><a class="ficha ficha--prensa" href="prensa.html"><i>02</i>Prensa</a></li>
+        <li><a class="ficha ficha--web" href="web.html"><i>03</i>Web</a></li>
+        <li><a class="ficha ficha--ia" href="ia.html"><i>04</i>IA</a></li>
+      </ul>
+      </nav>
     </div>
 
     <div class="m-hero-fig">
@@ -151,7 +171,7 @@
         <h2 class="head-t display">Piezas propias</h2>
         <p class="head-s lede">
           Cobertura en el lugar y crítica cultural desde la fe para gente de veinte a treinta y cinco
-          años: contemporánea y editorial, nunca confesional.
+          años. Miro la cultura con fe, pero no son piezas para predicar.
         </p>
       </div>
 
@@ -300,6 +320,7 @@
         </a>
       </div>
     </div>
+    <div class="wrap pase-w"><a class="pase" href="redes.html"><span class="tag">Para tu marca</span><b>Videos y redes como estos, para tu cuenta</b><i aria-hidden="true">→</i></a></div>
   </section>
 
   <!-- ===================================================================
@@ -631,6 +652,29 @@
   </section>
 
   <!-- ===================================================================
+       SERVICIOS · lo mismo que hago acá, para una marca (la mesa)
+       =================================================================== -->
+  <section class="mesa-inicio" id="servicios" aria-labelledby="svcT">
+    <div class="wrap mi-in">
+      <div class="mi-nota">
+        <span class="tag mi-k">Servicios · a mi nombre</span>
+        <h2 class="display mi-t" id="svcT"><span>También lo cuento</span> <span>para tu marca.</span></h2>
+        <p class="mi-s">Redes, prensa, web e IA para marcas, profesionales e instituciones. Sin planes cerrados: cada trabajo se arma a medida y lo hago yo.</p>
+        <a class="btn btn--main" href="servicios.html"><span>Ver la mesa entera
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg></span></a>
+        <span class="tag mi-pista">Tocá un papel para entrar</span>
+      </div>
+      <div class="mi-mesa" style="aspect-ratio: 9.029 / 9.068">
+        <a class="mi-p mi-p--prensa" href="prensa.html" style="--x:42.12%;--y:0.00%;--w:53.97%" aria-label="Prensa y redacción: gacetillas, coberturas, notas y columnas, newsletter. Entrar a la página de Prensa."><img src="media/mesa/prensa.webp" width="843" height="777" alt="" loading="lazy" decoding="async" /></a>
+        <a class="mi-p mi-p--web" href="web.html" style="--x:47.94%;--y:42.95%;--w:52.06%" aria-label="Web: landing, web institucional, migración y mantenimiento. Entrar a la página de Web."><img src="media/mesa/web.webp" width="813" height="640" alt="" loading="lazy" decoding="async" /></a>
+        <a class="mi-p mi-p--ia" href="ia.html" style="--x:2.69%;--y:51.44%;--w:40.47%" aria-label="IA: talleres para equipos, flujos a medida y acompañamiento. Entrar a la página de IA."><img src="media/mesa/ia.webp" width="632" height="762" alt="" loading="lazy" decoding="async" /></a>
+        <a class="mi-p mi-p--redes" href="redes.html" style="--x:0.00%;--y:1.71%;--w:48.14%" aria-label="Redes: contenido, community management, Meta Ads, comunidades y video institucional. Entrar a la página de Redes."><img src="media/mesa/redes.webp" width="752" height="956" alt="" loading="lazy" decoding="async" /></a>
+        <span class="mi-p mi-p--lapiz" style="--x:34.28%;--y:81.82%;--w:31.11%" aria-hidden="true"><img src="media/mesa/lapiz.webp" width="486" height="237" alt="" loading="lazy" decoding="async" /></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
        05 · TRAYECTORIA
        =================================================================== -->
   <section class="block block--forest" id="trayectoria">
@@ -707,7 +751,7 @@
             <dd>
               <h3>Colaborador freelance de comunicación visual</h3>
               <div class="org">Clientes del sector tecnológico (IA) y de seguros</div>
-              <p>Identidad visual y video corto, con la narrativa y el ritmo ajustados al objetivo de cada pieza.</p>
+              <p>Identidad visual y videos cortos por encargo.</p>
             </dd>
           </dl>
           <dl class="job">
@@ -756,12 +800,12 @@
           <div class="edu">
             <h4>Asistente en Medios Digitales</h4>
             <div class="w">Universidad Católica Argentina · título intermedio</div>
-            <div class="d tag">Graduación esperada dic 2026</div>
+            <div class="d tag">Recibido · 2026</div>
           </div>
           <div class="edu">
             <h4>OPI 2.0</h4>
             <div class="w">Franco Pisso</div>
-            <div class="d tag">2026 · en curso</div>
+            <div class="d tag">Completada · 2026</div>
           </div>
         </div>
 
@@ -956,6 +1000,14 @@
               <span class="tool-label">Claude Design</span>
             </div>
 
+            <div class="tool">
+              <div class="tool-tile t-duet">
+                <span class="star mini"></span>
+                <svg viewBox="0 0 30 30" aria-hidden="true"><path class="duet-sol" d="M15 3.4C21.1 3.2 25.6 7.7 25.4 13.6 25.2 19.6 20.7 24.4 14.6 24.3 8.7 24.2 4.4 19.6 4.6 13.4 4.8 7.6 9.3 3.6 15 3.4Z"/><path class="duet-rulo" d="M1.8 19.4C3.4 19 4.7 18.5 6 18.3C9.9 18.1 12.3 12.6 10.9 10.4C10 8.9 7.4 9.4 7.7 12C8 15.6 9.7 18.3 11.7 18.3C15.6 18.1 18 12.6 16.6 10.4C15.7 8.9 13.1 9.4 13.4 12C13.7 15.6 15.4 18.3 17.4 18.3C21.3 18.1 23.7 12.6 22.3 10.4C21.4 8.9 18.8 9.4 19.1 12C19.4 15.6 21.1 18.3 23.1 18.3C25 18.3 26.8 17.2 28 15.6"/></svg>
+              </div>
+              <span class="tool-label">Claude Duet</span>
+            </div>
+
           </div>
         </div>
 
@@ -1119,7 +1171,7 @@
           <div class="crow"><dt class="tag">Instagram</dt><dd><a href="https://www.instagram.com/nicolasdebe_/" target="_blank" rel="noopener">@nicolasdebe_</a></dd></div>
           <div class="crow"><dt class="tag">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/nicolás-debé-a4a9b5307" target="_blank" rel="noopener">Nicolás Debé</a></dd></div>
           <div class="crow"><dt class="tag">Ubicación</dt><dd>Mendoza, Argentina</dd></div>
-          <div class="crow"><dt class="tag">Servicios</dt><dd><a href="servicios.html">Redes sociales para marcas →</a></dd></div>
+          <div class="crow"><dt class="tag">Servicios</dt><dd><a href="servicios.html">Redes, prensa, web e IA →</a></dd></div>
         </dl>
       </div>
 

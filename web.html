@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Páginas web · Nicolás Debé</title>
+  <meta name="description" content="Landing pages, webs institucionales y profesionales, migración y mantenimiento en Mendoza. Del boceto al sitio, diseñadas y programadas a mano. Todo se cotiza a medida." />
+  <meta name="author" content="Nicolás Debé" />
+  <meta name="theme-color" content="#F3F1E9" />
+  <link rel="canonical" href="https://nicolasdebe.github.io/Cv-portfolio/web.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 C52 38 62 48 100 50 C62 52 52 62 50 100 C48 62 38 52 0 50 C38 48 48 38 50 0 Z' fill='%23D07B36'/%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nicolás Debé" />
+  <meta property="og:title" content="La web es donde te deciden · Nicolás Debé" />
+  <meta property="og:description" content="Webs en Mendoza: landing, institucional, migración y mantenimiento. Del boceto al sitio. Sin planes ni precios de lista." />
+  <meta property="og:url" content="https://nicolasdebe.github.io/Cv-portfolio/web.html" />
+  <meta property="og:image" content="https://nicolasdebe.github.io/Cv-portfolio/media/nicolas-hero.jpg" />
+  <meta property="og:locale" content="es_AR" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css?v=8" />
+  <link rel="stylesheet" href="assets/css/areas.css?v=3" />
+  <link rel="stylesheet" href="assets/css/web.css?v=2" />
+  <!-- no se pinta hasta tener el plano: la transición entre páginas la necesita -->
+  <link rel="expect" href="#top" blocking="render" />
+
+  <!-- La intro de papel sólo en la primera visita de la sesión y nunca con movimiento reducido.
+       Se decide antes de pintar para que no parpadee. Si se llega desde otra área con una
+       transición, no hay intro: la milimetrada que se tocó en la mesa se vuelve este plano. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('svc-intro')) {
+          d.classList.add('intro-on');
+        }
+      } catch (e) {}
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) return;
+        d.classList.remove('intro-on');
+        var papel = false;
+        try {
+          sessionStorage.setItem('svc-intro', '1');
+          papel = sessionStorage.getItem('vt-papel') === '1';
+          sessionStorage.removeItem('vt-papel');
+        } catch (err) {}
+        var act = window.navigation && navigation.activation;
+        var tipo = act && act.navigationType;
+        if (!papel || location.hash || (tipo !== 'push' && tipo !== 'replace')) return;
+        var destino = document.querySelector('[data-papel-destino]');
+        if (!destino) return;
+        destino.style.viewTransitionName = 'papel';
+        e.viewTransition.finished.finally(function () { destino.style.viewTransitionName = ''; });
+      });
+    })();
+  </script>
+</head>
+<body class="svc svc--web" data-area="web">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================================================================
+       INTRO · una hoja que se rasga
+       =================================================================== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-half intro-top"></div>
+    <div class="intro-half intro-bot"></div>
+    <div class="intro-txt">
+      <span class="tag">Mendoza · N.º 03</span>
+      <b class="display">Web</b>
+    </div>
+    <button class="intro-skip tag" type="button" id="introSkip" tabindex="-1">Saltar</button>
+  </div>
+
+  <!-- cursor propio, sólo con mouse -->
+  <div class="cur" id="cur" aria-hidden="true"><span class="cur-t" id="curT"></span></div>
+
+  <nav class="nav" id="nav" aria-label="Secciones">
+    <a class="nav-brand" href="index.html"><span class="dot"></span> Nicolás Debé</a>
+    <div class="nav-menu tag d-only">
+      <a href="#proceso">Proceso</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#pruebas">Pruebas</a>
+      <a class="nav-x" href="#pedido">Pedido</a>
+      <a class="nav-x" href="index.html">CV</a>
+    </div>
+    <div class="nav-acc">
+      <button class="nav-areas tag" id="navAreas" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Áreas</button>
+      <a class="nav-cta tag" id="navCta" href="#pedido" data-cur="Pedido"><span id="navCtaT">Armá tu pedido</span><b class="nav-n" id="navN" hidden>0</b></a>
+    </div>
+  </nav>
+
+  <main id="contenido">
+
+  <!-- ===================================================================
+       01 · PLANO · un navegador apoyado sobre la milimetrada
+       Las cotas en cian son del plano; lo rojo es criterio: lo que se
+       pregunta quien entra a una web antes de escribir.
+       =================================================================== -->
+  <header class="s-plano" id="top" data-papel-destino>
+    <div class="wrap">
+      <div class="pl-grid">
+        <div class="pl-copy">
+          <p class="pl-vol tag" id="plVol">Para marcas, profesionales e instituciones</p>
+          <h1 class="pl-t display" id="plT"><span class="ln">La web es</span> <span class="ln">donde te</span> <span class="ln">deciden</span></h1>
+          <p class="pl-baj" id="plBaj">Antes de escribirte, te buscan. Diseño y programo tu web para que quien entra entienda qué hacés, confíe y sepa cómo contactarte.</p>
+          <div class="hero-cta" id="plCta">
+            <a class="btn btn--main" id="ctaMain" href="#pedido" data-cur="Pedido"><span>Armá tu pedido
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg>
+            </span></a>
+            <a class="btn btn--ghost" href="#proceso"><span>Ver cómo trabajo</span></a>
+          </div>
+
+          <!-- el rótulo, como en un plano de verdad -->
+          <dl class="rotulo" id="rotulo">
+            <div><dt>Proyecto</dt><dd>Tu web</dd></div>
+            <div><dt>Plano</dt><dd>N.º 03</dd></div>
+            <div><dt>Dibujó</dt><dd>Nicolás Debé</dd></div>
+            <div><dt>Escala</dt><dd>1:1</dd></div>
+            <div class="rotulo-ancho"><dt>Fecha</dt><dd id="plFecha">Mendoza, 2026</dd></div>
+          </dl>
+        </div>
+
+        <figure class="pl-fig" id="plFig">
+          <div class="pl-lamina" aria-hidden="true">
+            <!-- cotas del plano: la misma web, medida en dos pantallas -->
+            <svg class="pl-cotas" viewBox="0 0 1000 720">
+              <path class="guia" d="M160 6 L160 58 M900 6 L900 58 M800 642 L800 704 M975 642 L975 704" />
+              <path class="cota" pathLength="1" d="M160 26 L900 26" />
+              <path class="cota" pathLength="1" d="M160 16 L160 36 M900 16 L900 36 M174 21 L160 26 L174 31 M886 21 L900 26 L886 31" />
+              <path class="cota" pathLength="1" d="M800 688 L975 688" />
+              <path class="cota" pathLength="1" d="M800 678 L800 698 M975 678 L975 698 M814 683 L800 688 L814 693 M961 683 L975 688 L961 693" />
+            </svg>
+            <span class="cota-t cota-t--x">Compu · 1440 px</span>
+            <span class="cota-t cota-t--c"><span class="cota-w">Celular · </span>390 px</span>
+
+            <!-- la web de ejemplo, de verdad: en la compu y en el celular -->
+            <div class="nv nv--tapa" id="plNv">
+              <div class="nv-bar" aria-hidden="true">
+                <span class="nv-luces"><i></i><i></i><i></i></span>
+                <span class="nv-nav"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" /></svg><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.8v2.6h-2.6" /></svg></span>
+                <span class="nv-url"><svg class="nv-candado" viewBox="0 0 16 16"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" /><rect x="3" y="7" width="10" height="7.5" rx="1.6" /></svg><span class="nv-dom" id="plUrl">veranutricion.ejemplo</span></span>
+                <span class="nv-ej tag">Ejemplo</span>
+              </div>
+              <div class="nv-vista"><img src="media/web/vera-inicio.webp" width="1440" height="900" alt="" decoding="async" fetchpriority="high" /></div>
+            </div>
+            <div class="tel tel--tapa" id="plTel">
+                <div class="tel-cuerpo">
+                  <div class="tel-pantalla">
+                    <span class="tel-estado" aria-hidden="true"><b>10:24</b><svg viewBox="0 0 68 14"><path d="M1 10.5h2.4v3H1zM5.2 8h2.4v5.5H5.2zM9.4 5.2h2.4v8.3H9.4zM13.6 2.4H16v11.1h-2.4z" /><path d="M23.5 6.2a10 10 0 0 1 13 0l-1.6 1.7a7.6 7.6 0 0 0-9.8 0zM26.4 9.2a5.6 5.6 0 0 1 7.2 0L30 13z" /><rect x="44" y="2.6" width="20" height="9.6" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".5" /><rect x="45.8" y="4.4" width="14.2" height="6" rx="1.4" /><path d="M65.6 5.8a1.8 1.8 0 0 1 0 3.2z" opacity=".5" /></svg></span>
+                    <span class="tel-isla" aria-hidden="true"></span>
+                    <span class="tel-vista"><img src="media/web/vera-inicio-cel.webp" width="780" height="1594" alt="" decoding="async" /></span>
+                    <span class="tel-home" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+
+            <!-- lo que se pregunta quien entra (a mano, en rojo) -->
+            <svg class="pl-flechas" viewBox="0 0 1000 720">
+              <path class="flecha" pathLength="1" d="M139 452 C 170 468, 206 460, 228 447 M213 448 L228 447 L220 460" />
+              <path class="flecha" pathLength="1" d="M139 292 C 172 301, 209 288, 227 262 M214 269 L227 262 L225 277" />
+              <path class="flecha" pathLength="1" d="M139 50 C 190 28, 270 32, 312 71 M307 57 L312 71 L298 67" />
+            </svg>
+            <span class="pl-q pl-q--1">¿Cómo&nbsp;le escribo?</span>
+            <span class="pl-q pl-q--2">¿Qué hace?</span>
+            <span class="pl-q pl-q--3">¿Es de confiar?</span>
+          </div>
+          <figcaption class="pl-cap">Lo que se pregunta quien entra, antes de escribirte. Vera Nutrición es una marca inventada para mostrar cómo trabajo: <a href="ejemplos/vera/index.html" target="_blank" rel="noopener">mirala funcionando<span aria-hidden="true"> ↗</span></a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <!-- marquesina: los servicios, en loop -->
+  <div class="svc-marquee-clip" aria-hidden="true">
+  <div class="svc-marquee">
+    <div class="svc-marquee-track" id="svcMarquee">
+      <div class="svc-marquee-row">
+        <span>Landing pages</span><i>✦</i><span>Webs institucionales</span><i>✦</i><span>Webs profesionales</span><i>✦</i><span>Migración</span><i>✦</i><span>Puesta a punto</span><i>✦</i><span>Mantenimiento mensual</span><i>✦</i><span>Diseño y código a mano</span><i>✦</i>
+      </div>
+      <div class="svc-marquee-row">
+        <span>Landing pages</span><i>✦</i><span>Webs institucionales</span><i>✦</i><span>Webs profesionales</span><i>✦</i><span>Migración</span><i>✦</i><span>Puesta a punto</span><i>✦</i><span>Mantenimiento mensual</span><i>✦</i><span>Diseño y código a mano</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ===================================================================
+       02 · PROCESO · del boceto al sitio
+       Las mismas cajas pasan por cuatro estados. En escritorio cambian con
+       el scroll; en celular, con el control. Sin JS se ve el sitio.
+       =================================================================== -->
+  <section class="block block--deep s-bs" id="proceso" aria-labelledby="bsT">
+    <div class="wrap">
+      <div class="head">
+        <span class="head-k tag"><i></i> Cómo trabajo</span>
+        <h2 class="head-t display" id="bsT" data-chars>Del boceto<br />al sitio</h2>
+        <p class="head-s lede">Las mismas cajas, cuatro estados: de una idea dibujada a mano a una web que funciona.</p>
+      </div>
+
+      <div class="bs" id="bs">
+        <ol class="bs-pasos" id="bsPasos">
+          <li class="bs-paso" data-paso="0">
+            <span class="bs-n" aria-hidden="true">01</span>
+            <h3>Boceto</h3>
+            <p>Antes de abrir la compu, entiendo qué tiene que lograr tu web y lo dibujo a mano: qué se lee primero, qué va abajo, dónde está el botón. Cambiar un boceto lleva minutos.</p>
+          </li>
+          <li class="bs-paso" data-paso="1">
+            <span class="bs-n" aria-hidden="true">02</span>
+            <h3>Plano</h3>
+            <p>Paso el boceto a una grilla con medidas: columnas, márgenes y tamaños de letra. Así la página se ordena igual en un celular que en una pantalla grande.</p>
+          </li>
+          <li class="bs-paso" data-paso="2">
+            <span class="bs-n" aria-hidden="true">03</span>
+            <h3>Diseño</h3>
+            <p>Le pongo tu marca: colores, letras, imágenes y los textos de verdad, que trabajo con vos. Vengo del periodismo: el texto no queda para el final.</p>
+          </li>
+          <li class="bs-paso" data-paso="3">
+            <span class="bs-n" aria-hidden="true">04</span>
+            <h3>Sitio</h3>
+            <p>La programo a mano, la publico y la pruebo en el celular y en la compu. Funciona de verdad: tocá «Quiero mi lugar».</p>
+          </li>
+        </ol>
+
+        <div class="bs-escena" id="bsEscena">
+          <div class="bs-ctrl" id="bsCtrl" role="group" aria-label="Estado de la web de ejemplo">
+            <button type="button" data-ir="0" aria-pressed="false"><b>01</b> Boceto</button>
+            <button type="button" data-ir="1" aria-pressed="false"><b>02</b> Plano</button>
+            <button type="button" data-ir="2" aria-pressed="false"><b>03</b> Diseño</button>
+            <button type="button" data-ir="3" aria-pressed="true"><b>04</b> Sitio</button>
+          </div>
+
+          <div class="nv nv--bs is-vivo" id="bsNv">
+            <div class="nv-bar" aria-hidden="true">
+                <span class="nv-luces"><i></i><i></i><i></i></span>
+                <span class="nv-nav"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" /></svg><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.8v2.6h-2.6" /></svg></span>
+                <span class="nv-url"><svg class="nv-candado" viewBox="0 0 16 16"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" /><rect x="3" y="7" width="10" height="7.5" rx="1.6" /></svg><span class="nv-dom" id="bsUrl">veranutricion.ejemplo/plan-30</span></span>
+                <span class="nv-ej tag">Ejemplo</span>
+              </div>
+            <div class="ve" id="bsVe" data-estado="sitio" role="group" aria-label="Landing de ejemplo del Plan 30 de Vera Nutrición, una marca inventada">
+              <img class="ve-shot" src="media/web/vera-plan30.webp" width="1440" height="900" alt="" loading="lazy" decoding="async" />
+              <span class="ve-cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <!-- plano: las cajas, medidas sobre la página real -->
+              <span class="ve-cajas" aria-hidden="true">
+                <i style="left:10.00%;top:3.06%;width:5.55%;height:3.22%" data-et="logo"></i>
+                <i style="left:79.30%;top:2.14%;width:10.70%;height:5.04%" data-et="botón"></i>
+                <i style="left:10.00%;top:12.94%;width:21.61%;height:1.44%" data-et="volanta"></i>
+                <i style="left:10.00%;top:16.66%;width:38.59%;height:41.98%" data-et="título"></i>
+                <i style="left:10.00%;top:61.49%;width:29.92%;height:8.78%" data-et="subtítulo"></i>
+                <i style="left:10.00%;top:72.22%;width:28.65%;height:9.30%" data-et="bajada"></i>
+                <i style="left:10.00%;top:85.08%;width:14.46%;height:6.34%" data-et="botón: el mismo"></i>
+                <i style="left:26.24%;top:87.13%;width:18.13%;height:2.22%" data-et="cuándo arranca"></i>
+                <i class="is-cal" style="left:54.72%;top:23.56%;width:35.28%;height:50.44%" data-et="almanaque: tu mes"></i>
+                <i style="left:74.44%;top:66.22%;width:14.37%;height:11.67%" data-et="nota del día"></i>
+              </span>
+              <svg class="ve-sk" viewBox="0 0 1440 900" aria-hidden="true">
+                <g class="sk-grafito">
+                  <path pathLength="1" style="--d:0s" d="M148 47.5 c 6 -16, 22 -18, 26 -4 c 4 14, -12 20, -20 10 M177.9 43.7 C 190.6 42.3, 204.6 42.4, 217.2 41.4" />
+                  <path pathLength="1" style="--d:0.1s" d="M1296.9 40.7 C 1295.6 42.2, 1296.4 44.9, 1294.7 46 C 1294.3 47.5, 1293.7 51.4, 1294.2 53 C 1292.7 54.7, 1289.8 57.1, 1288.5 58.2 C 1288.6 58.3, 1287.6 59.2, 1287.1 60.4 C 1286.1 61.4, 1282.6 61.7, 1281 60.9 C 1278.5 62.5, 1276.4 61.6, 1273.7 62.8 C 1235.5 61.2, 1194.1 60.8, 1155.8 61 C 1153.5 59.5, 1152.9 58.8, 1151.4 58.4 C 1150.1 57.6, 1149.9 57, 1147.8 56.4 C 1148 54.5, 1145.8 54.5, 1145.8 52.4 C 1144.6 50, 1144.6 49.8, 1143.1 47.4 C 1143.5 46.4, 1142.6 43.5, 1142.4 41.9 C 1141 41.7, 1141.3 39.8, 1141.9 38.2 C 1143.8 36.5, 1144.3 33.8, 1146.3 32.7 C 1146.3 30.4, 1148.1 29.4, 1148.6 26.8 C 1149.1 26.6, 1150 23.6, 1151.4 23.4 C 1152.7 22.2, 1153.8 22.6, 1155.9 22.9 C 1157.2 22.5, 1161 23.6, 1162.3 22.4 C 1200.4 23.1, 1241.8 22.3, 1280.3 23.5 C 1283.1 23.1, 1285.6 21.6, 1286.8 22.5 C 1287.3 25, 1287.9 27.7, 1289 28.7 C 1290.7 30.3, 1292.8 32, 1293.1 33.2 C 1294.2 34.8, 1294 35.1, 1295 35.3 C 1295.8 37.6, 1296.3 41.2, 1296.4 42.9 C 1299.7 40.7, 1303.1 38.9, 1305.9 36.7 M1170.6 42.4 C 1201.4 43.7, 1236.7 42.7, 1267.5 42.1" />
+                  <path pathLength="1" style="--d:0.2s" d="M145 122.3 C 153.9 122, 164.3 122.4, 172.8 122.1 M184.3 124.8 C 261.5 121.9, 347 122.3, 424.5 121" />
+                  <path pathLength="1" class="sk-grueso" style="--d:0.5s" d="M145.2 575.6 C 271.6 575.7, 413.4 574.6, 538.5 575 M143.4 608.6 C 216.8 612.3, 298.1 611, 371.5 611" />
+                  <path pathLength="1" style="--d:0.65s" d="M143.1 668 C 262.4 667.4, 395 665.8, 513.7 667.4 M142.6 693.5 C 252.8 695, 378.8 694.2, 490.1 693.8 M143.2 716.3 C 207.3 717.2, 279.5 718.9, 342.7 719.1" />
+                  <path pathLength="1" style="--d:0.8s" d="M352.8 793.3 C 351.3 796.3, 350.8 798.9, 351.1 800.6 C 349.7 803.8, 347.7 805.3, 346.8 808.4 C 346.5 810.7, 345.6 812.7, 344.5 813.4 C 343.1 814.2, 339 816.9, 337.2 818.5 C 336 820, 333.6 821.6, 331.7 821.9 C 328.8 822.2, 327.1 823.8, 324 823.6 C 273.8 824.6, 215.8 823.4, 164.8 822.8 C 163 821.3, 161.3 818.5, 159.6 817.7 C 157.9 816.3, 156.3 815.8, 153.7 815.1 C 151.8 812.1, 149 810.4, 146.6 808.4 C 147.5 806.1, 146 803.9, 145.4 803 C 145.4 801.1, 144.1 796.8, 143.6 794.5 C 144.4 793.1, 144.4 790.4, 146.2 787.8 C 146.2 784.6, 148.4 781.9, 149.2 779.9 C 150.5 776.9, 152.1 774.5, 152.8 773.1 C 154.3 771.7, 157.1 771.2, 159 770.5 C 160.9 769.5, 162.8 767.7, 165.6 767.4 C 167.8 767.4, 170.4 767.4, 171.6 767 C 222.6 768.3, 281.7 768.9, 332.6 768.2 C 334 769.6, 335.8 770.6, 338 770.5 C 338.8 771.7, 341.9 773.5, 343.3 775.4 C 346.1 776.2, 348.2 777.2, 349.5 779.5 C 350.1 780.8, 349.2 784.7, 349.9 786.7 C 351.3 788.7, 351.3 793, 352.4 795.1 C 355.8 792.6, 357.9 790.4, 361.8 789.3 M180.6 794.4 C 222.1 792.7, 270.8 795.1, 312.2 795.5" />
+                  <path pathLength="1" style="--d:0.9s" d="M381.5 784.6 C 385.4 786.4, 392.6 786.7, 396.9 788.5 C 396.7 793.2, 394.8 798.3, 394.6 804 C 388.2 803.8, 383.6 802.4, 377.5 801 C 379 795.7, 379.7 790, 379.9 784.7 M409.2 796.1 C 476.7 797.7, 551.1 797.3, 618.2 795.4" />
+                  <text class="sk-letra sk-letra--t" x="140" y="322" style="--d:.3s">PLAN</text>
+                  <text class="sk-letra sk-letra--t" x="140" y="512" style="--d:.42s">30</text>
+                  <g transform="rotate(-2.2 1042 439)">
+                    <path pathLength="1" style="--d:1.0s" d="M789.5 212.8 C 954.2 211.7, 1138.4 213, 1303.4 213.3 C 1298.9 360.7, 1297 526, 1295.5 673.1 C 1133.3 672, 949.1 669, 785.5 665.2 C 789.9 520.1, 790.8 355.8, 787.8 210.9" />
+                    <path pathLength="1" style="--d:1.15s" d="M815.7 254.7 C 854 253.6, 898.3 252.9, 937.1 253.6 M809.4 286.2 C 958.3 288.8, 1128.2 287.5, 1277.5 287.4 M815.9 304.7 C 962.1 301.7, 1124.7 302.1, 1270 303 M816.5 370.4 C 960.4 368.9, 1123.5 369.1, 1269.4 370.6 M817.2 439.4 C 960.8 442.2, 1124 440.4, 1268.7 438.6 M816.1 507.6 C 962.2 508.9, 1124.4 506.6, 1270.7 503.3 M814.7 571.1 C 959.9 571.1, 1123.7 570.7, 1268.9 569.8 M817.5 640.5 C 963.3 638.1, 1125.9 636.7, 1270.7 637.3 M815.3 304.3 C 816.7 412.3, 818.3 532.5, 817.1 638.8 M878.3 303.8 C 877.7 409.5, 879.3 530.3, 879.5 636.8 M946.2 303.1 C 943.4 409.8, 944.8 531.6, 944.7 638.7 M1011.4 303.3 C 1011.4 409.9, 1010.3 531.1, 1010.4 637.6 M1076.7 302.8 C 1078.5 409.6, 1078.1 529.5, 1076.3 636.7 M1140.5 304.5 C 1138.9 410.6, 1137 530.6, 1137.3 637.4 M1204.9 304.6 C 1203.8 411.6, 1204.1 531.8, 1204.8 639.3 M1270.6 305.2 C 1270.3 411.3, 1269.6 530.6, 1268.8 637.6" />
+                    <path pathLength="1" style="--d:1.4s" d="M833.1 341.9 l 10.5 14.7 l 21 -29.3 M898.8 342.3 l 9.5 11.4 l 20.8 -27.9 M962.8 342.6 l 11 14.6 l 19 -27.9 M1028.6 339.1 l 8.7 14.3 l 22.4 -29.7 M1092.8 339.3 l 11.4 14 l 19.7 -29.2 M1158.2 340.8 l 11.4 12.9 l 20.1 -26.2 M1222.7 340.7 l 10.5 14.2 l 21.6 -26.4 M832.5 408.8 l 11 14.8 l 22 -26.7 M899.3 409.4 l 10.9 13.5 l 21.6 -26.8" />
+                    <path pathLength="1" class="sk-grueso" style="--d:1.55s" d="M962.1 391.2 L 992.1 416.2 M993.1 390.2 L 965.1 417.2" />
+                  </g>
+                  <g transform="rotate(4.5 1176 648)"><path pathLength="1" style="--d:1.65s" d="M1071.7 595.7 C 1137.9 597.9, 1213.5 598.5, 1281.4 597.2 C 1279.8 630.5, 1280.7 670.1, 1281.5 704.1 C 1212.7 700, 1136.7 699.1, 1069.5 699.5 C 1069.6 666, 1069.7 627.3, 1071.6 594.3 M1141.3 583 C 1164.8 583.8, 1189.4 585.5, 1212.8 585.4 M1090.1 645.6 C 1143.7 642.9, 1201.9 642.1, 1254.9 642.8 M1089.3 674.2 C 1127 670.9, 1170.2 671.5, 1207.4 672" /></g>
+                  <text class="sk-letra" x="1000" y="772" style="--d:1.75s">nota del día</text>
+                </g>
+                <g class="sk-rojo">
+                  <path pathLength="1" style="--d:1.9s" d="M275.7 741.7 C 394.5 743.8, 400 841.5, 261.9 847.9 C 123.8 851, 93.4 783.7, 179.1 747 C 220.5 737.5, 289.5 736.4, 333.7 751.2" />
+                  <path pathLength="1" style="--d:2.2s" d="M470 866 C 440 870, 412 858, 392.2 812.2 M390.2 798.2 L 391.2 813.2 L 405.2 809.2" />
+                </g>
+                <text class="sk-letra sk-letra--rojo" x="482" y="880" style="--d:2.25s">un solo botón</text>
+              </svg>
+
+              <!-- diseño: lo seleccionado, como en la herramienta -->
+              <span class="ve-sel" style="left:9.31%;top:15.99%;width:39.98%;height:43.31%" aria-hidden="true"><i></i><i></i><i></i><i></i><b>Anton · 236 px</b></span>
+              <span class="ve-swatch" aria-hidden="true"><b>Colores</b><span><i style="--c:#3F4A26"></i><i style="--c:#CFE06A"></i><i style="--c:#D2643A"></i><i style="--c:#FBF5EA"></i></span></span>
+              <svg class="ve-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L5 19 L9.4 15 L12.3 21.4 L15 20.2 L12.2 14 L18 14 Z" /></svg>
+
+              <!-- sitio: el botón de la captura funciona -->
+              <button class="ve-btn" type="button" id="veBtn" style="left:10.00%;top:85.08%;width:14.46%;height:6.34%" aria-expanded="false" aria-controls="veTurno">Quiero mi lugar</button>
+              <div class="ve-turno" id="veTurno" role="group" aria-labelledby="veTurnoT" hidden>
+                <button class="ve-cerrar" type="button" id="veCerrar" aria-label="Cerrar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg></button>
+                <b class="ve-turno-t" id="veTurnoT">¿Qué lunes arrancás?</b>
+                <span class="ve-dias" id="veDias">
+                  <button type="button">Lunes</button>
+                  <button type="button">Lunes</button>
+                  <button type="button">Lunes</button>
+                </span>
+                <span class="ve-listo" id="veListo" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+          <p class="bs-leyenda tag" id="bsLeyenda" aria-live="polite">Sitio · publicado y funcionando</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       03 · SERVICIOS · cuatro pestañas de un navegador
+       Con JS (escritorio) son pestañas con flechas de teclado; en celular
+       se deslizan como tarjetas; sin JS quedan una abajo de la otra.
+       =================================================================== -->
+  <section class="s-tb" id="servicios" aria-labelledby="tbT">
+    <div class="wrap">
+      <div class="head">
+        <span class="head-k tag"><i></i> Servicios</span>
+        <h2 class="head-t display" id="tbT" data-chars>Abrí la que<br />te toca</h2>
+        <p class="head-s lede">Cada pestaña es un servicio y arranca por lo que te pasa. Si te pasa más de una cosa, sumalas al pedido.</p>
+      </div>
+
+      <div class="tb" id="tb">
+        <div class="tb-tira" role="tablist" aria-label="Servicios web" id="tbTira">
+          <button class="tb-tab" type="button" role="tab" id="tab-landing" aria-controls="pan-landing" aria-selected="true"><i class="tb-fav" aria-hidden="true"></i>Landing</button>
+          <button class="tb-tab" type="button" role="tab" id="tab-inst" aria-controls="pan-inst" aria-selected="false" tabindex="-1"><i class="tb-fav" aria-hidden="true"></i>Web institucional</button>
+          <button class="tb-tab" type="button" role="tab" id="tab-mig" aria-controls="pan-mig" aria-selected="false" tabindex="-1"><i class="tb-fav" aria-hidden="true"></i>Migración</button>
+          <button class="tb-tab" type="button" role="tab" id="tab-mant" aria-controls="pan-mant" aria-selected="false" tabindex="-1"><i class="tb-fav" aria-hidden="true"></i>Mantenimiento</button>
+          <span class="tb-mas" aria-hidden="true">+</span>
+        </div>
+        <div class="tb-barra" aria-hidden="true">
+          <span class="tb-nav"><i>‹</i><i>›</i><i>↻</i></span>
+          <span class="nv-url"><svg class="nv-candado" viewBox="0 0 16 16"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" /><rect x="3" y="7" width="10" height="7.5" rx="1.6" /></svg><span class="nv-dom" id="tbUrl">veranutricion.ejemplo/plan-30</span></span>
+          <span class="nv-ej tag">Marca de ejemplo</span>
+        </div>
+        <p class="tb-pista tag m-only" aria-hidden="true">Deslizá las pestañas →</p>
+
+        <div class="tb-paneles" id="tbPaneles">
+          <!-- 01 · landing -->
+          <article class="tb-pan" role="tabpanel" id="pan-landing" aria-labelledby="tab-landing" data-url="veranutricion.ejemplo/plan-30">
+            <span class="tb-cab m-only" aria-hidden="true"><i class="tb-fav"></i>Landing</span>
+            <div class="tb-txt">
+              <p class="tb-sit mano">Lanzás algo</p>
+              <h3 class="tb-h">Landing page</h3>
+              <p>Una página, un objetivo, un botón. Para un curso, un evento, un servicio nuevo o una campaña de Meta Ads que necesita adónde llegar.</p>
+              <ul class="tb-ls">
+                <li>Un objetivo que se puede medir</li>
+                <li>Formulario o WhatsApp</li>
+                <li>Medición de visitas y consultas</li>
+                <li>Lista en semanas, no en meses</li>
+              </ul>
+              <button class="sumar" type="button" data-sumar="w2" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+            </div>
+            <div class="tb-demo lp">
+              <div class="tel tel--lp tel--oliva">
+                <div class="tel-cuerpo">
+                  <div class="tel-pantalla">
+                    <span class="tel-estado" aria-hidden="true"><b>10:24</b><svg viewBox="0 0 68 14"><path d="M1 10.5h2.4v3H1zM5.2 8h2.4v5.5H5.2zM9.4 5.2h2.4v8.3H9.4zM13.6 2.4H16v11.1h-2.4z" /><path d="M23.5 6.2a10 10 0 0 1 13 0l-1.6 1.7a7.6 7.6 0 0 0-9.8 0zM26.4 9.2a5.6 5.6 0 0 1 7.2 0L30 13z" /><rect x="44" y="2.6" width="20" height="9.6" rx="2.8" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".5" /><rect x="45.8" y="4.4" width="14.2" height="6" rx="1.4" /><path d="M65.6 5.8a1.8 1.8 0 0 1 0 3.2z" opacity=".5" /></svg></span>
+                    <span class="tel-isla" aria-hidden="true"></span>
+                    <span class="tel-vista"><iframe src="ejemplos/vera/plan-30.html?captura" title="Landing de ejemplo: Plan 30 de Vera Nutrición, una marca inventada. Se puede scrollear y tocar." width="390" height="797" loading="lazy"></iframe></span>
+                    <span class="tel-home" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+              <p class="lp-nota mano" aria-hidden="true">el mismo botón,<br />de punta a punta</p>
+              <svg class="lp-flecha" viewBox="0 0 120 90" aria-hidden="true"><path d="M110 10 C 84 14, 52 30, 22 70 M20 52 L21 72 L40 66" /></svg>
+              <a class="ej-abrir" href="ejemplos/vera/plan-30.html" target="_blank" rel="noopener">Abrir la landing entera<span aria-hidden="true"> ↗</span></a>
+            </div>
+          </article>
+
+          <!-- 02 · institucional -->
+          <article class="tb-pan" role="tabpanel" id="pan-inst" aria-labelledby="tab-inst" data-url="veranutricion.ejemplo">
+            <span class="tb-cab m-only" aria-hidden="true"><i class="tb-fav"></i>Web institucional</span>
+            <div class="tb-txt">
+              <p class="tb-sit mano">Te buscan y no te encuentran</p>
+              <h3 class="tb-h">Web institucional o profesional</h3>
+              <p>El sitio completo: quién sos, qué hacés, cómo contactarte, y un panel para que edites sin depender de nadie.</p>
+              <ul class="tb-ls">
+                <li>Secciones a medida</li>
+                <li>Blog o novedades</li>
+                <li>Panel de edición</li>
+                <li>Formularios que llegan</li>
+                <li>SEO básico</li>
+              </ul>
+              <button class="sumar" type="button" data-sumar="w1" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+            </div>
+            <div class="tb-demo cms">
+              <div class="cms-web">
+                <span class="cms-bar" aria-hidden="true"><i></i><i></i><i></i><span>veranutricion.ejemplo</span></span>
+                <div class="cms-vista" id="cmsVista"><iframe src="ejemplos/vera/index.html?panel" title="Vista previa de la web institucional de ejemplo" width="1440" height="900" loading="lazy" tabindex="-1"></iframe></div>
+              </div>
+              <form class="cms-panel" id="cmsPanel" action="#servicios" aria-label="Panel de edición de ejemplo">
+                <span class="cms-k tag">Panel · probalo</span>
+                <label class="cms-campo"><span>Título de la portada</span><input type="text" id="cmsTit" maxlength="48" value="Comer bien no es hacer dieta" /></label>
+                <label class="cms-campo"><span>Horario de atención</span><input type="text" id="cmsHor" maxlength="40" value="Lunes a viernes, de 9 a 18" /></label>
+                <button class="cms-guardar" type="submit">Guardar cambios</button>
+                <span class="cms-ok" id="cmsOk" role="status" aria-live="polite"></span>
+              </form>
+            </div>
+          </article>
+
+          <!-- 03 · migración -->
+          <article class="tb-pan" role="tabpanel" id="pan-mig" aria-labelledby="tab-mig" data-url="veranutricion.ejemplo · antes y después">
+            <span class="tb-cab m-only" aria-hidden="true"><i class="tb-fav"></i>Migración</span>
+            <div class="tb-txt">
+              <p class="tb-sit mano">Tu web te da vergüenza</p>
+              <h3 class="tb-h">Migración y puesta a punto</h3>
+              <p>Paso tu web a una base nueva y la dejo al día, sin perder lo que ya tenías. Arrastrá la barra: la misma web, antes y después.</p>
+              <ul class="tb-ls">
+                <li>Conexión segura</li>
+                <li>Se adapta al celular</li>
+                <li>Textos que se entienden</li>
+                <li>Sin perder lo que Google ya conoce</li>
+              </ul>
+              <button class="sumar" type="button" data-sumar="w3" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+            </div>
+            <div class="tb-demo ba" id="ba" style="--p: 50%">
+              <div class="ba-capa ba-despues" aria-hidden="true"><picture><source media="(max-width: 860px)" srcset="media/web/vera-inicio-cel.webp" width="780" height="1594" /><img src="media/web/vera-inicio.webp" width="1440" height="900" alt="" loading="lazy" decoding="async" /></picture></div>
+              <div class="ba-capa ba-antes" aria-hidden="true"><picture><source media="(max-width: 860px)" srcset="media/web/vera-vieja-cel.webp" width="780" height="1594" /><img src="media/web/vera-vieja.webp" width="1440" height="900" alt="" loading="lazy" decoding="async" /></picture></div>
+              <span class="ba-et ba-et--a tag" aria-hidden="true"><b>!</b>Antes<span class="ba-et-x"> · No es seguro</span></span>
+              <span class="ba-et ba-et--d tag" aria-hidden="true"><svg class="nv-candado" viewBox="0 0 16 16"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" /><rect x="3" y="7" width="10" height="7.5" rx="1.6" /></svg>Después<span class="ba-et-x"> · Conexión segura</span></span>
+              <span class="ba-linea" aria-hidden="true"><i></i></span>
+              <input class="ba-rango" id="baRango" type="range" min="0" max="100" value="50" aria-label="Comparar la web de ejemplo antes y después" />
+            </div>
+          </article>
+
+          <!-- 04 · mantenimiento -->
+          <article class="tb-pan" role="tabpanel" id="pan-mant" aria-labelledby="tab-mant" data-url="veranutricion.ejemplo/informe">
+            <span class="tb-cab m-only" aria-hidden="true"><i class="tb-fav"></i>Mantenimiento</span>
+            <div class="tb-txt">
+              <p class="tb-sit mano">Tu web necesita a alguien</p>
+              <h3 class="tb-h">Mantenimiento mensual</h3>
+              <p>Cambios de contenido, actualizaciones, copias de seguridad y un informe corto cada mes. Lo que pasa con el tiempo:</p>
+              <ol class="mt-linea">
+                <li><b>Mes 1</b> Ajustes del lanzamiento</li>
+                <li><b>Mes 3</b> Primeras mejoras con datos</li>
+                <li><b>Mes 6</b> Contenido nuevo y SEO</li>
+                <li><b>Mes 12</b> Revisión completa</li>
+              </ol>
+              <button class="sumar" type="button" data-sumar="w4" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+            </div>
+            <div class="tb-demo mt">
+              <span class="mt-atras" aria-hidden="true">Tu web en enero</span>
+              <span class="mt-atras" aria-hidden="true">Tu web en febrero</span>
+              <div class="mt-mail">
+                <span class="mt-de"><i aria-hidden="true">ND</i><span><b>Nicolás Debé</b><small>para Vera Nutrición · ejemplo</small></span><small class="mt-fecha">1 de abril</small></span>
+                <b class="mt-asunto">Tu web en marzo</b>
+                <ul class="mt-ls">
+                  <li class="ok">Copia de seguridad hecha</li>
+                  <li class="ok">Actualizaciones al día</li>
+                  <li class="ok">Cargué los horarios de invierno</li>
+                  <li class="ok">Cambié la foto de «Sobre mí»</li>
+                  <li class="sig">Para abril: sumar las preguntas frecuentes que más te hacen por WhatsApp</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       04 · PRUEBAS · la página se muestra por dentro
+       =================================================================== -->
+  <section class="block block--ink s-rx" id="pruebas" aria-labelledby="rxT">
+    <div class="wrap">
+      <div class="rx-grid">
+        <div class="head">
+          <span class="head-k tag"><i></i> Pruebas</span>
+          <h2 class="head-t display" id="rxT" data-chars>Mirala<br />por dentro</h2>
+          <p class="head-s lede">Esta página la diseñé y la programé yo, sin plantillas. Encendé los rayos X: vas a ver su grilla, sus márgenes y cómo está escrita cada parte.</p>
+          <button class="btn btn--main rx-btn" type="button" id="rxBtn" aria-pressed="false" data-cur="Rayos X"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M7 5v14 M11 5v14 M15 5v14 M19 5v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b class="rx-btn-t">Ver con rayos X</b></span></button>
+        </div>
+
+        <aside class="rx-med" aria-labelledby="rxMedT">
+          <h3 class="rx-med-t tag" id="rxMedT">Medido ahora, en tu visita</h3>
+          <dl class="rx-datos">
+            <div><dt>Cargó en</dt><dd id="rxCarga">Midiendo…</dd></div>
+            <div><dt>Archivos que pidió</dt><dd id="rxArch">Midiendo…</dd></div>
+            <div><dt>Tu pantalla</dt><dd id="rxPant">Midiendo…</dd></div>
+            <div><dt>Elementos en la página</dt><dd id="rxElem">Midiendo…</dd></div>
+          </dl>
+          <p class="rx-med-n">Estos números no los escribí yo: los mide tu navegador mientras mirás la página.</p>
+        </aside>
+      </div>
+
+      <div class="hm">
+        <p class="hm-k tag">Hechas a mano, como esta</p>
+        <ul class="hm-ls">
+          <li><a class="hm-a" href="index.html"><span class="hm-img"><img src="media/web/hecha-cv.webp" alt="" width="720" height="450" loading="lazy" /></span><b>Mi CV</b><span>Un collage de papel con mi trabajo</span></a></li>
+          <li><a class="hm-a" href="redes.html"><span class="hm-img"><img src="media/web/hecha-redes.webp" alt="" width="720" height="450" loading="lazy" /></span><b>Redes</b><span>La página de mis servicios de redes</span></a></li>
+          <li><a class="hm-a" href="prensa.html"><span class="hm-img"><img src="media/web/hecha-prensa.webp" alt="" width="720" height="450" loading="lazy" /></span><b>Prensa y redacción</b><span>Una tapa de diario que se corrige sola</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       05 · PEDIDO A MEDIDA · sin planes ni precios de lista
+       Con JS se arma con situaciones por área y se imprime en un ticket.
+       Sin JS queda un formulario simple que abre WhatsApp.
+       =================================================================== -->
+  <section class="block s-ped" id="pedido" aria-labelledby="pedT">
+    <div class="wrap">
+      <div class="head">
+        <span class="head-k tag"><i></i> Pedido a medida</span>
+        <h2 class="head-t display" id="pedT" data-chars>Armá tu<br />pedido</h2>
+        <p class="head-s lede">Sin planes cerrados ni precios de lista. <span class="con-armado">Marcá lo que te pasa, se imprime en el ticket y me lo mandás.</span><span class="sin-armado">Contame qué necesitás y me llega por WhatsApp.</span> Con eso te armo una propuesta a medida.</p>
+      </div>
+
+      <div class="ped" id="ped">
+        <form class="ped-form" id="pedForm" action="https://wa.me/542613464301" method="get" target="_blank">
+          <div id="pedArmado" hidden></div>
+          <fieldset class="ped-paso">
+            <legend class="ped-q"><b class="ped-num" aria-hidden="true"><span class="con-armado">04</span><span class="sin-armado">01</span></b> <span class="con-armado">Para terminar</span><span class="sin-armado">Contame qué necesitás</span> <small class="con-armado">Todo es opcional.</small></legend>
+            <div class="ped-campos">
+              <label class="ped-campo con-armado"><span class="tag">Tu nombre</span><input type="text" id="pedNombre" autocomplete="name" maxlength="60" /></label>
+              <label class="ped-campo con-armado"><span class="tag">Web o cuenta para mirar</span><input type="text" id="pedLink" inputmode="url" autocomplete="url" maxlength="200" placeholder="@tucuenta o tuweb.com" /></label>
+              <label class="ped-campo ped-campo--ancho"><span class="tag"><span class="con-armado">Algo más que quieras contarme</span><span class="sin-armado">Tu mensaje</span></span><textarea id="pedNota" name="text" rows="4" maxlength="600" placeholder="Qué hace tu marca y qué necesitás"></textarea></label>
+            </div>
+          </fieldset>
+          <button class="btn btn--main ped-enviar" type="submit"><span>Mandar por WhatsApp
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg>
+          </span></button>
+        </form>
+
+        <aside class="ped-tk" id="pedTk" aria-label="Tu pedido"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       06 · PREGUNTAS
+       =================================================================== -->
+  <section class="block block--paper s-faq" id="preguntas" aria-labelledby="faqT">
+    <div class="wrap faq-grid">
+      <div class="head">
+        <span class="head-k tag"><i></i> Preguntas frecuentes</span>
+        <h2 class="head-t display" id="faqT" data-chars>Antes de<br />escribirme</h2>
+      </div>
+
+      <div class="faq" id="faq">
+        <details>
+          <summary>¿Cuánto tarda?</summary>
+          <div class="faq-a"><p>Depende de lo que lleve. Una landing está lista en semanas, no en meses; una web completa lleva más, porque hay más para escribir y ordenar. Los tiempos van en la propuesta.</p></div>
+        </details>
+        <details>
+          <summary>¿Voy a poder cambiarla yo?</summary>
+          <div class="faq-a"><p>Sí. La web institucional trae un panel para editar textos, fotos y novedades sin tocar código. Si preferís no tocar nada, para eso está el mantenimiento mensual.</p></div>
+        </details>
+        <details>
+          <summary>¿Me escribís los textos?</summary>
+          <div class="faq-a"><p>Sí. Vengo del periodismo: escribo los textos con vos y los trabajo junto con el diseño, no al final.</p></div>
+        </details>
+        <details>
+          <summary>Ya tengo web: ¿hay que hacerla de nuevo?</summary>
+          <div class="faq-a"><p>No siempre. Primero la reviso: a veces alcanza con ponerla a punto y otras conviene pasarla a una base nueva. Te digo cuál y por qué.</p></div>
+        </details>
+        <details>
+          <summary>¿Y el dominio y el hosting?</summary>
+          <div class="faq-a"><p>Si no los tenés, te ayudo a elegirlos y a contratarlos. Quedan a tu nombre: la web es tuya.</p></div>
+        </details>
+        <details>
+          <summary>¿Por qué no hay precios?</summary>
+          <div class="faq-a"><p>Porque no vendo paquetes cerrados: cada propuesta se arma con vos, según lo que necesites. <a href="#pedido">Armá tu pedido</a>, mandámelo y te respondo con una propuesta y un presupuesto a medida.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===================================================================
+       07 · CIERRE
+       =================================================================== -->
+  <footer class="block block--ink s-end" id="contacto">
+    <div class="wrap s-end-grid">
+      <div class="s-end-copy">
+        <h2 class="s-end-t display" id="endT"><span class="w">Hablemos</span><em>.</em></h2>
+        <p class="lede">Contame qué necesitás de tu web. Te respondo por WhatsApp.</p>
+        <div class="avail tag"><i></i> Tomando trabajos nuevos</div>
+        <div class="hero-cta">
+          <a class="btn btn--main" id="ctaEnd" href="https://wa.me/542613464301?text=Hola%20Nicol%C3%A1s%2C%20quiero%20un%20presupuesto%20para%20una%20web" target="_blank" rel="noopener" data-cur="WhatsApp">
+            <span>Escribime por WhatsApp
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg>
+            </span>
+          </a>
+          <a class="btn btn--ghost" href="mailto:nicodebe05@gmail.com"><span>Mandame un mail</span></a>
+        </div>
+      </div>
+      <div class="s-end-fig" aria-hidden="true">
+        <span class="stage-disc"></span>
+        <img src="media/nicolas-recorte.webp" alt="" width="820" height="1226" loading="lazy" />
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="foot tag">
+        <span>© 2026 · Nicolás Debé</span>
+        <a href="index.html">Ver el CV completo →</a>
+        <span>@nicolasdebe_</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- rayos X: la grilla de la página y sus etiquetas (sólo con el botón) -->
+  <div class="rx" id="rx" hidden>
+    <div class="rx-cols" id="rxCols" aria-hidden="true"></div>
+    <div class="rx-etis" id="rxEtis" aria-hidden="true"></div>
+    <div class="rx-panel">
+      <b>Rayos X</b>
+      <span id="rxPanelT">12 columnas</span>
+      <button type="button" id="rxApagar" tabindex="-1">Apagar</button>
+    </div>
+  </div>
+
+  <!-- barra de acción fija, sólo celular -->
+  <div class="m-bar m-only" id="mbar">
+    <div class="m-bar-txt">
+      <b id="mbarT">Armá tu pedido</b>
+      <span class="tag" id="mbarS">Sin planes: a medida</span>
+    </div>
+    <a class="btn btn--main" id="mbarBtn" href="#pedido"><span>Armar</span></a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js" defer></script>
+  <script src="assets/js/areas.js?v=5" defer></script>
+  <script src="assets/js/web.js?v=2" defer></script>
+</body>
+</html>

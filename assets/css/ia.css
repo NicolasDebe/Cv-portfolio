@@ -1,0 +1,513 @@
+/* =========================================================================
+   Nicolás Debé · servicios · IA
+   La IA escribe en lápiz; la birome roja la tiene una persona.
+   Gris grafito: lo que escribe la IA. Rojo: criterio humano (tachar el
+   humo, corregir, decidir). La hoja de cuaderno es la misma de la mesa y
+   la carpeta con separadores ordena todo el ecosistema de Claude.
+   La base (barra, intro, pedido, preguntas, cierre) está en areas.css.
+   Todo lo que anima JS se lee sin JS.
+   ========================================================================= */
+
+.svc--ia {
+  --lapiz: #67665F;
+  --hoja: #FBFAF4;
+  --renglon-c: rgba(70, 110, 150, .3);
+  --margen-c: rgba(196, 55, 31, .5);
+  --tinta: #2F5B47;
+  /* separadores de la carpeta: todos claros, con texto verde encima */
+  --sep-1: #8EC5C1;
+  --sep-2: #EDB27A;
+  --sep-3: #B9D3A8;
+  --sep-4: #E2EC86;
+  --sep-5: #E0D3BA;
+  /* la tachadura a mano: una sola línea que se estira con la frase */
+  --tachon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6.2 C 10 3.2, 20 7.8, 30 5 S 50 3.4, 60 5.6 S 80 7.4, 90 5 S 110 3.2, 120 5.5 S 140 7.2, 150 4.8 S 170 3.4, 180 5.4 S 195 6.4, 200 5.2' fill='none' stroke='%23C4371F' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+@keyframes ia-aparece { to { opacity: 1; } }
+
+/* =============================== LA MADERA ================================
+   La misma mesa del hub: el cuaderno y la carpeta están apoyados ahí. */
+.madera {
+  position: relative; z-index: 2; isolation: isolate; overflow: clip;
+  background-color: var(--mesa);
+  background-image:
+    repeating-linear-gradient(178.6deg, transparent 0 11px, rgba(30, 12, 3, .12) 11px 12px, transparent 12px 29px, rgba(255, 214, 170, .05) 29px 30px, transparent 30px 47px, rgba(30, 12, 3, .08) 47px 49px),
+    repeating-linear-gradient(177.3deg, transparent 0 83px, rgba(30, 12, 3, .1) 83px 86px, transparent 86px 211px),
+    repeating-linear-gradient(179.4deg, transparent 0 137px, rgba(255, 214, 170, .045) 137px 141px, transparent 141px 313px);
+}
+.madera::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55% 62% at 70% 4%, rgba(255, 218, 168, .2), transparent 72%),
+    radial-gradient(130% 105% at 50% 42%, transparent 50%, rgba(14, 6, 1, .5) 100%);
+}
+.madera::after {
+  content: ""; position: absolute; inset: -30px; z-index: -1; pointer-events: none;
+  background: url("../../media/grano-polvo.webp") 0 0 / 720px auto;
+  mix-blend-mode: screen; opacity: .14;
+}
+
+/* ================================ LA HOJA ================================= */
+.s-hj {
+  min-height: 100svh; display: flex; align-items: center;
+  padding: 6.4rem 0 clamp(3rem, 8vh, 5rem); color: var(--cream);
+}
+.hj-grid {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5.5vw, 5.5rem); align-items: center;
+}
+.hj-copy { container-type: inline-size; }
+.hj-vol { margin: 0; color: var(--on-mesa-soft); }
+.hj-t { margin: 1rem 0 0; font-size: 21cqi; line-height: .9; color: var(--cream); }
+.hj-t .ln { display: block; white-space: nowrap; }
+/* «lápiz» lleva tilde: la línea se separa para que no se meta en la de arriba */
+.hj-t .ln--lapiz {
+  margin-top: .1em; padding: .04em .02em .02em 0; width: max-content;
+  background: linear-gradient(100deg, #EFEDE7 0%, #BDB9B1 34%, #E5E2DB 51%, #A7A39C 77%, #D9D6CF 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #CFCBC3;
+}
+.hj-baj { margin: 1.5rem 0 0; max-width: 33rem; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.55; color: rgba(245, 239, 224, .9); }
+.s-hj .hero-cta { margin-top: 1.8rem; }
+.s-hj .btn--main { background: var(--cream); color: var(--forest); box-shadow: 5px 5px 0 #4A2509; }
+.s-hj .btn--main:hover { background: var(--wood-bright); color: var(--ink); box-shadow: 8px 8px 0 #4A2509; }
+.s-hj .btn--ghost { color: var(--cream); }
+.s-hj .btn--ghost:hover { color: var(--forest); }
+
+/* la etiqueta del cuaderno, completada a mano */
+.etiq {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem 1.3rem;
+  width: min(100%, 25rem); margin: 2.2rem 0 0; padding: .95rem 1.25rem 1.05rem;
+  border-radius: 12px; background: var(--hoja); color: var(--forest); rotate: -1.6deg;
+  box-shadow: inset 0 0 0 5px var(--hoja), inset 0 0 0 6.5px rgba(70, 110, 150, .55), 0 16px 24px -14px rgba(14, 6, 1, .75), 0 2px 3px rgba(14, 6, 1, .25);
+}
+.etiq div { display: flex; align-items: baseline; gap: .5rem; min-width: 0; padding: .2rem 0 .1rem; border-bottom: 1.5px dotted rgba(70, 110, 150, .55); }
+.etiq dt { flex: none; font: 700 .6rem/1 Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(31, 59, 46, .62); }
+.etiq dd { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 1.32rem/1.15 var(--hand); color: var(--tinta); }
+
+/* ---------- la hoja: todo se mide con el ancho de la figura ---------- */
+.hj-fig { position: relative; margin: 0; width: 100%; max-width: 39rem; justify-self: center; container-type: inline-size; }
+.hj {
+  --ren: 6.2cqi;
+  position: relative; z-index: 1; rotate: 1.2deg;
+  padding: calc(var(--ren) * 1.5) 7cqi calc(var(--ren) * .7) 16cqi;
+  border-radius: 2px 2px 3px 3px;
+  background-color: var(--hoja); color: #2E2B26;
+  background-image:
+    linear-gradient(90deg, transparent 12.5cqi, var(--margen-c) 12.5cqi calc(12.5cqi + 1.5px), transparent calc(12.5cqi + 1.5px)),
+    repeating-linear-gradient(transparent 0 calc(var(--ren) - 1px), var(--renglon-c) calc(var(--ren) - 1px) var(--ren));
+  background-position: 0 0, 0 calc(var(--ren) * 1.5);
+  box-shadow:
+    0 1px 1px rgba(30, 12, 3, .25),
+    0 12px 20px -8px rgba(30, 12, 3, .45),
+    0 44px 80px -30px rgba(14, 6, 1, .8);
+}
+/* los agujeros del espiral: se ve la mesa a través */
+.hj-ag {
+  position: absolute; left: 3cqi; right: 3cqi; top: 1.7cqi; height: 4cqi;
+  background: radial-gradient(circle, #5E300F 0 1.15cqi, rgba(94, 48, 15, .35) 1.35cqi, transparent 1.55cqi) 0 50% / 5.6cqi 100% repeat-x;
+}
+.hj p { margin: 0; }
+.hj-consigna {
+  font: 400 calc(var(--ren) * .3)/var(--ren) var(--mono); letter-spacing: .01em; color: #57534B;
+  translate: 0 calc(var(--ren) * .17);
+}
+.hj-consigna b { margin-right: .35em; font-weight: 700; font-size: .86em; letter-spacing: .09em; text-transform: uppercase; }
+
+/* el borrador, en lápiz y renglón por medio: deja lugar para corregir */
+.hj-ia {
+  position: relative;
+  font: 500 calc(var(--ren) * .64)/calc(var(--ren) * 2) var(--hand); color: var(--lapiz);
+  text-shadow: 0 0 .6px rgba(60, 60, 58, .4);
+  translate: 0 calc(var(--ren) * .66);
+}
+.hj-mg {
+  position: absolute; right: 100%; margin-right: 4.4cqi; top: calc(var(--ren) * .52);
+  font: 700 calc(var(--ren) * .5)/var(--ren) var(--hand); white-space: nowrap; rotate: -8deg;
+}
+.hj-mg--ia { color: var(--lapiz); }
+.hj-mg--vos { top: 0; color: var(--red); }
+
+/* el humo, tachado en rojo a mano */
+del.tacha, .lm-humo del {
+  text-decoration: none; padding: 0 .06em;
+  background: var(--tachon) no-repeat 0 58% / 100% .42em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* la nota del corrector, arriba del final de lo tachado */
+.nota-r { position: relative; display: inline-block; width: 0; height: 0; }
+.nota-r b {
+  position: absolute; left: -2.4em; bottom: 1.2em; transform-origin: 0 100%;
+  font: 700 calc(var(--ren) * .5)/1 var(--hand); color: var(--red); white-space: nowrap; rotate: -5deg;
+}
+.nota-r--fin b { left: -1.2em; }
+
+/* lo que escribe la persona, en birome roja y renglón por renglón */
+.hj-vos {
+  position: relative;
+  font: 700 calc(var(--ren) * .6)/var(--ren) var(--hand); color: var(--red);
+  translate: 0 calc(var(--ren) * .26);
+}
+.hj-vos ins { text-decoration: none; }
+.hj-ok {
+  display: flex; align-items: center; justify-content: flex-end; gap: 1.8cqi;
+  font: 700 calc(var(--ren) * .72)/var(--ren) var(--hand); color: var(--red);
+  rotate: -4deg; translate: 0 calc(var(--ren) * .3);
+}
+.hj-ok svg { width: 8cqi; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hj-pie {
+  font: 400 calc(var(--ren) * .25)/var(--ren) var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: #8B867C; translate: 0 calc(var(--ren) * .3);
+}
+
+/* el lápiz de la IA y la birome roja, apoyados sobre la mesa */
+.lapiz-n {
+  position: absolute; z-index: 3; left: -7%; bottom: -5.5%; width: 60%; height: auto; rotate: -9deg;
+  filter: drop-shadow(0 2px 1px rgba(14, 6, 1, .35)) drop-shadow(0 12px 10px rgba(14, 6, 1, .4));
+  pointer-events: none;
+}
+.birome { position: absolute; z-index: 3; right: -15%; top: 86%; width: 42%; height: auto; rotate: 4deg; pointer-events: none; }
+
+/* lo que anima JS: sin JS (o si JS falla) igual aparece */
+.js :is(.hj-t, .hj, .lapiz-n, .birome) { opacity: 0; animation: ia-aparece 0s linear 2.6s forwards; }
+.js :is(.hj-consigna, .hj-ia, .hj-vos, .hj-ok) { opacity: 0; animation: ia-aparece 0s linear 3s forwards; }
+
+/* ============================ TRES FORMAS ================================= */
+.fm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.8vw, 2.4rem); align-items: start; }
+.fm {
+  position: relative; display: flex; flex-direction: column; gap: .9rem; height: 100%;
+  padding: 2.2rem clamp(1.25rem, 2vw, 1.7rem) 1.7rem; border-radius: 2px; color: var(--forest);
+  box-shadow: 0 1px 1px rgba(30, 12, 3, .14), 0 16px 26px -16px rgba(30, 12, 3, .5);
+}
+/* cinta de papel arriba */
+.fm::before {
+  content: ""; position: absolute; top: -.8rem; left: 50%; width: 5.8rem; height: 1.55rem; translate: -50% 0; rotate: -3deg;
+  background: rgba(236, 222, 190, .82); box-shadow: 0 1px 2px rgba(30, 12, 3, .16);
+}
+.fm--taller {
+  rotate: -1.1deg; padding-left: clamp(2.4rem, 3.4vw, 2.9rem);
+  background-color: var(--hoja);
+  background-image:
+    linear-gradient(90deg, transparent 1.6rem, var(--margen-c) 1.6rem calc(1.6rem + 1.5px), transparent calc(1.6rem + 1.5px)),
+    repeating-linear-gradient(transparent 0 calc(1.75rem - 1px), var(--renglon-c) calc(1.75rem - 1px) 1.75rem);
+}
+.fm--flujo {
+  rotate: .8deg; margin-top: 1.4rem;
+  background-color: #F3F1E9;
+  background-image:
+    linear-gradient(rgba(70, 140, 150, .2) 1px, transparent 1px), linear-gradient(90deg, rgba(70, 140, 150, .2) 1px, transparent 1px),
+    linear-gradient(rgba(70, 140, 150, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(70, 140, 150, .08) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
+.fm--acomp { rotate: -.5deg; background: linear-gradient(172deg, #F8EEB4, #F0DF8C 92%, #E8D47A); }
+.fm--acomp::before { width: 4.4rem; rotate: 4deg; }
+.fm-sit { margin: 0; font: 700 1.5rem/1.1 var(--hand); color: var(--wood-deep); }
+.fm-h { margin: 0; font: 400 clamp(1.7rem, 2.5vw, 2.25rem)/1.08 Anton, sans-serif; text-transform: uppercase; letter-spacing: .005em; }
+.fm-p { margin: 0; line-height: 1.55; }
+.fm-ls { display: grid; gap: .5rem; margin: .2rem 0 .3rem; padding: 0; list-style: none; font-size: .95rem; line-height: 1.4; }
+.fm-ls li { position: relative; padding-left: 1.3rem; }
+.fm-ls li::before { content: "—"; position: absolute; left: 0; color: var(--wood-deep); }
+.fm .sumar { align-self: flex-start; margin-top: auto; }
+
+/* ------------------------- un flujo de punta a punta ---------------------- */
+.fl { margin-top: clamp(3.4rem, 7vw, 5rem); }
+.fl-k { margin: 0 0 1.3rem; color: var(--wood-deep); }
+.fl-ls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem; margin: 0; padding: 0; list-style: none; counter-reset: fl; }
+.fl-p {
+  position: relative; display: flex; flex-direction: column; gap: .4rem; counter-increment: fl;
+  padding: 1rem 1rem 1.15rem; border-radius: 3px; background: var(--hoja); color: var(--forest);
+  box-shadow: 0 1px 0 rgba(30, 12, 3, .08), 0 12px 20px -14px rgba(30, 12, 3, .45);
+}
+.fl-p::before { content: counter(fl, decimal-leading-zero); font: 400 1.5rem/1 Anton, sans-serif; color: rgba(31, 59, 46, .28); }
+/* el paso siguiente, unido con una línea de lápiz */
+.fl-p:not(:last-child)::after {
+  content: ""; position: absolute; top: 2.1rem; right: -1.1rem; width: 1.1rem; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--lapiz) 0 5px, transparent 5px 9px);
+}
+.fl-chip {
+  align-self: flex-start; padding: .28rem .5rem; border-radius: 99px;
+  font: 700 .62rem/1.2 Archivo, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  background: rgba(31, 59, 46, .08); color: var(--forest);
+}
+.fl-p b { margin-top: .2rem; font: 400 1.22rem/1.08 Anton, sans-serif; text-transform: uppercase; }
+.fl-p span:last-child { font-size: .88rem; line-height: 1.45; color: rgba(31, 59, 46, .82); }
+/* el paso que hace una persona: en rojo, como todo lo que es criterio */
+.fl-p--vos { box-shadow: inset 0 0 0 2px var(--red), 0 12px 20px -14px rgba(30, 12, 3, .45); }
+.fl-p--vos .fl-chip { background: var(--red); color: #FFF; }
+.fl-p--vos b { color: var(--red); }
+
+/* ============================ EL MAPA (la carpeta) ======================== */
+.s-mapa { padding-block: clamp(4rem, 9vw, 8rem); color: var(--cream); }
+.s-mapa .head-k { color: var(--on-mesa-soft); }
+.s-mapa .head-s { opacity: 1; color: rgba(245, 239, 224, .9); }
+.cp { --sep-act: var(--sep-1); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; max-width: 68rem; }
+.cp-hoja {
+  position: relative; z-index: 2; grid-column: 1; grid-row: 1; min-height: 31rem;
+  padding: 2.7rem clamp(1.4rem, 4vw, 3.4rem) 2.2rem clamp(4rem, 7vw, 6rem);
+  border-radius: 2px; background-color: var(--hoja); color: #2E2B26;
+  background-image:
+    linear-gradient(90deg, transparent clamp(3.1rem, 5.6vw, 4.8rem), var(--margen-c) clamp(3.1rem, 5.6vw, 4.8rem) calc(clamp(3.1rem, 5.6vw, 4.8rem) + 1.5px), transparent calc(clamp(3.1rem, 5.6vw, 4.8rem) + 1.5px)),
+    repeating-linear-gradient(transparent 0 calc(2.1rem - 1px), var(--renglon-c) calc(2.1rem - 1px) 2.1rem);
+  box-shadow: 0 1px 1px rgba(30, 12, 3, .25), 0 16px 26px -10px rgba(30, 12, 3, .5), 0 50px 84px -36px rgba(14, 6, 1, .8);
+}
+/* el color del separador abierto asoma arriba de la hoja */
+.cp-hoja::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: .55rem; border-radius: 2px 2px 0 0;
+  background: var(--sep-act); transition: background .35s var(--ease);
+}
+/* los agujeros de la carpeta */
+.cp-ag { position: absolute; left: clamp(1rem, 1.8vw, 1.5rem); top: 3rem; bottom: 3rem; display: flex; flex-direction: column; justify-content: space-between; }
+.cp-ag i { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #5E300F; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .55), 0 1px 0 rgba(255, 255, 255, .6); }
+.cp-tabs { position: relative; z-index: 1; grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: .4rem; padding-top: 2.6rem; }
+.cp-tab {
+  display: flex; align-items: center; gap: .65rem; min-width: 13rem; padding: 1rem 1.2rem 1rem 1.35rem;
+  border: 0; border-radius: 0 10px 10px 0; background: var(--sep); color: var(--forest); cursor: pointer; text-align: left;
+  font: 700 .76rem/1.2 Archivo, sans-serif; letter-spacing: .09em; text-transform: uppercase;
+  box-shadow: inset 7px 0 9px -7px rgba(30, 12, 3, .5), 0 8px 14px -10px rgba(14, 6, 1, .75);
+  translate: -.7rem 0; filter: brightness(.84) saturate(.85);
+  transition: translate .35s var(--ease), filter .3s var(--ease);
+}
+.cp-tab b { font: 400 1.05rem/1 Anton, sans-serif; letter-spacing: 0; opacity: .55; }
+.cp-tab:hover { translate: -.3rem 0; filter: none; }
+.cp-tab[aria-selected="true"] { translate: 0 0; filter: none; box-shadow: 0 8px 14px -10px rgba(14, 6, 1, .75); }
+.cp-tab:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+.cp-h { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.2rem; font: 400 clamp(1.9rem, 3.3vw, 2.8rem)/1.12 Anton, sans-serif; text-transform: uppercase; color: var(--forest); }
+.cp-h b { padding: .22em .45em .18em; border-radius: 3px; background: var(--sep); font-size: .5em; font-weight: 400; line-height: 1; }
+.cp-ls { display: grid; margin: 0; padding: 0; list-style: none; }
+.cp-it {
+  display: grid; grid-template-columns: minmax(0, 12.5rem) minmax(0, 1.15fr) minmax(0, 1fr); gap: .35rem 1.6rem; align-items: baseline;
+  padding: 1rem .4rem; border-top: 1.5px dashed rgba(70, 110, 150, .38);
+}
+.cp-n { margin: 0; font: 400 1.22rem/1.15 "Archivo Black", sans-serif; letter-spacing: -.01em; color: var(--forest); }
+.cp-d { margin: 0; font-size: .97rem; line-height: 1.5; }
+.cp-u { margin: 0; font: 700 1.36rem/1.18 var(--hand); color: var(--tinta); }
+.cp-u::before { content: "Ej.:"; margin-right: .35rem; font: 700 .6rem/1 Archivo, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8B867C; vertical-align: .3em; }
+.cp-u a { margin-left: .3rem; font: 700 .8rem/1 Archivo, sans-serif; color: var(--forest); text-underline-offset: 3px; white-space: nowrap; }
+/* lo nuevo, con resaltador */
+.cp-it--nuevo { background: linear-gradient(176deg, transparent 6%, rgba(226, 236, 134, .62) 7%, rgba(226, 236, 134, .5) 92%, transparent 93%); }
+.cp-nuevo {
+  display: inline-block; margin-left: .35rem; padding: .3rem .45rem .26rem; border-radius: 2px; rotate: -4deg; vertical-align: .22em;
+  background: var(--forest); color: var(--sep-4); font: 700 .58rem/1 Archivo, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+}
+.cp-pie { margin: 1.6rem 0 0; color: #8B867C; }
+html:not(.js) .cp-tabs { display: none; }
+html:not(.js) .cp-pan + .cp-pan { margin-top: 2.6rem; }
+
+/* ============================== CLAUDE DUET ============================== */
+.du-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.du-copy .head { margin-bottom: 1.6rem; }
+.du-ls { display: grid; gap: 1rem; max-width: 36rem; margin: 0 0 .4rem; padding: 0; list-style: none; }
+.du-ls li { position: relative; padding-left: 1.5rem; line-height: 1.55; color: rgba(245, 239, 224, .84); }
+.du-ls li::before { content: ""; position: absolute; left: 0; top: .6em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--cyan); }
+.du-ls b { color: var(--cream); }
+.s-du .sumar { color: var(--cyan); }
+.s-du .sumar:hover { background: rgba(142, 197, 193, .1); }
+.s-du .sumar[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--ink); }
+
+/* el celular: todo se mide con su ancho */
+.du-fig { margin: 0; justify-self: center; width: min(100%, 23rem); }
+.du-tel {
+  position: relative; container-type: inline-size; padding: 3.4%;
+  border-radius: 15% / 7%;
+  background: linear-gradient(140deg, #4A5056, #1A1D20 34%, #2A2E32 70%, #121416);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, .16), inset 0 0 0 4px #0B0D0F,
+    0 2px 3px rgba(0, 0, 0, .5), 0 36px 70px -26px rgba(0, 0, 0, .9), 0 0 0 1px rgba(0, 0, 0, .7);
+}
+.du-pant {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; aspect-ratio: 9 / 19.5;
+  border-radius: 12.6% / 5.8%; background: #F4F1EA; color: #1E2A24;
+}
+.du-est { display: flex; align-items: center; justify-content: space-between; padding: 4.4cqi 6.6cqi 0 9cqi; font: 700 3.9cqi/1 Archivo, sans-serif; }
+.du-est svg { width: 15cqi; height: auto; }
+.du-isla { position: absolute; top: 2.7cqi; left: 50%; width: 28cqi; height: 8cqi; translate: -50% 0; border-radius: 99px; background: #0B0D0F; }
+.du-app { flex: 1; padding: 7cqi 4.6cqi 20cqi; overflow: hidden; }
+.du-cab { display: flex; align-items: baseline; justify-content: space-between; margin: 0; }
+.du-cab b { font: 400 8.6cqi/1 Anton, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.du-cab span { font: 700 2.9cqi/1 Archivo, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #6B716C; }
+.du-sal { margin: 3cqi 0 4.4cqi; font: 500 4.4cqi/1.35 Archivo, sans-serif; color: #3B4640; }
+.du-cs { display: grid; gap: 3.4cqi; margin: 0; padding: 0; list-style: none; }
+.du-c {
+  display: grid; grid-template-columns: 9.4cqi minmax(0, 1fr); gap: 0 3.2cqi; padding: 4.4cqi 4.4cqi 4.6cqi;
+  border-radius: 5cqi; background: #FFF;
+  box-shadow: 0 1px 1px rgba(20, 30, 25, .06), 0 4cqi 8cqi -5cqi rgba(20, 30, 25, .3);
+}
+.du-ico { display: grid; place-items: center; width: 9.4cqi; height: 9.4cqi; border-radius: 2.8cqi; background: #E3EEE8; color: var(--forest); }
+.du-ico svg { width: 5.8cqi; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.du-ct { display: grid; gap: 1.1cqi; }
+.du-ct b { font: 700 4.4cqi/1.2 Archivo, sans-serif; }
+.du-ct span { font: 400 3.95cqi/1.42 Archivo, sans-serif; color: #47524C; }
+.du-acc { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2cqi; margin-top: 3cqi; }
+.du-acc[hidden] { display: none; }
+.du-b {
+  padding: 2.3cqi 4cqi; border: 0; border-radius: 99px; cursor: pointer;
+  background: #E9ECE8; color: #1E2A24; font: 700 3.7cqi/1 Archivo, sans-serif;
+  transition: background .2s, translate .2s var(--ease);
+}
+.du-b:hover { translate: 0 -1px; background: #DDE3DE; }
+.du-b--si { background: var(--forest); color: var(--cream); }
+.du-b--si:hover { background: #2A4C3A; }
+.du-b:focus-visible { outline: 2px solid var(--wood-bright); outline-offset: 2px; }
+.du-borr { grid-column: 1 / -1; margin-top: 3cqi; padding: 3.6cqi; border-radius: 3.6cqi; background: #F4F1EA; }
+.du-borr .du-acc { margin-top: 2.6cqi; }
+.du-bt { margin: 0; font: 400 3.95cqi/1.45 Archivo, sans-serif; color: #2B3530; }
+.du-listo { grid-column: 2; margin: 2.6cqi 0 0; font: 700 3.7cqi/1.4 Archivo, sans-serif; color: #2F6B4F; }
+/* la charla sigue abierta: se le pide algo como a cualquier chat */
+.du-comp {
+  position: absolute; left: 4.6cqi; right: 4.6cqi; bottom: 7cqi; display: flex; align-items: center; justify-content: space-between;
+  margin: 0; padding: 2.4cqi 2.4cqi 2.4cqi 4.6cqi; border-radius: 99px; background: #FFF; color: #858C86;
+  box-shadow: 0 0 0 1px rgba(20, 30, 25, .08), 0 3cqi 7cqi -4cqi rgba(20, 30, 25, .3);
+  font: 500 3.9cqi/1 Archivo, sans-serif;
+}
+.du-comp i { display: grid; place-items: center; width: 9cqi; height: 9cqi; border-radius: 50%; background: var(--forest); color: var(--cream); }
+.du-comp svg { width: 4.6cqi; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.du-listo:empty { display: none; }
+.du-listo .du-b { margin-top: 2cqi; }
+.du-home { position: absolute; bottom: 2.2cqi; left: 50%; width: 34cqi; height: 1.3cqi; translate: -50% 0; border-radius: 99px; background: rgba(20, 30, 25, .85); }
+.du-cap { margin: 1.2rem 0 0; text-align: center; font: 700 .64rem/1.5 Archivo, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(245, 239, 224, .62); }
+
+/* ============================== MENOS HUMO =============================== */
+.lm-humo {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 0 0 clamp(2.6rem, 5vw, 3.8rem);
+  font: 500 clamp(1.3rem, 2.2vw, 1.85rem)/1.25 var(--hand); color: #7A766D;
+}
+.lm-humo del { background-size: 100% .45em; background-position: 0 60%; }
+.lm-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.lm-ls { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: lm; }
+.lm-ls li {
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .25rem 1rem; counter-increment: lm;
+  padding: 1.15rem 0; border-top: 1.5px solid rgba(31, 59, 46, .14);
+}
+.lm-ls li::before { content: counter(lm, decimal-leading-zero); grid-row: span 2; font: 400 1.45rem/1.12 Anton, sans-serif; color: rgba(31, 59, 46, .34); }
+.lm-ls b { font: 400 clamp(1.35rem, 2.2vw, 1.75rem)/1.12 Anton, sans-serif; text-transform: uppercase; color: var(--forest); }
+.lm-r { justify-self: start; font: 700 clamp(1.3rem, 1.9vw, 1.55rem)/1.15 var(--hand); color: var(--red); rotate: -1.2deg; transform-origin: 0 50%; }
+.lm-r::before { content: "↳ "; }
+
+/* ============================== PANTALLAS ================================= */
+@media (max-width: 1099px) {
+  .hj-grid { gap: clamp(1.6rem, 4vw, 3rem); }
+  .birome { right: -10%; }
+  .cp-tab { min-width: 11rem; padding: .9rem 1rem .9rem 1.15rem; }
+  .cp-it { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); }
+  .cp-u { grid-column: 2; }
+  .fl-ls { gap: .9rem; }
+  .fl-p:not(:last-child)::after { right: -.9rem; width: .9rem; }
+}
+
+@media (max-width: 860px) {
+  .s-hj { min-height: 0; padding: 6rem 0 4.6rem; }
+  .hj-grid { grid-template-columns: minmax(0, 1fr); gap: 2.8rem; }
+  .hj-t { font-size: 25cqi; }
+  .etiq { margin-top: 1.8rem; }
+  .etiq div { flex-direction: column; align-items: flex-start; gap: .15rem; }
+  .hj-fig { max-width: 32rem; }
+  .hj { --ren: 8.4cqi; padding-left: 15cqi; padding-right: 6cqi; rotate: .8deg; }
+  .hj { background-image:
+    linear-gradient(90deg, transparent 11.5cqi, var(--margen-c) 11.5cqi calc(11.5cqi + 1.5px), transparent calc(11.5cqi + 1.5px)),
+    repeating-linear-gradient(transparent 0 calc(var(--ren) - 1px), var(--renglon-c) calc(var(--ren) - 1px) var(--ren)); }
+  .hj-mg { margin-right: 3.6cqi; }
+  .lapiz-n { left: -4%; bottom: -6%; width: 66%; }
+  .birome { right: -7%; top: 88%; width: 40%; }
+
+  .fm-grid { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+  .fm--flujo { margin-top: 0; }
+  .fl-ls { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .fl-p { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .3rem .9rem; align-items: start; }
+  .fl-p::before { grid-row: span 3; }
+  .fl-p:not(:last-child)::after {
+    top: auto; bottom: -1rem; left: 2.3rem; right: auto; width: 2px; height: 1rem;
+    background: repeating-linear-gradient(var(--lapiz) 0 5px, transparent 5px 9px);
+  }
+
+  .cp { grid-template-columns: minmax(0, 1fr); }
+  .cp-tabs {
+    grid-column: 1; grid-row: 1; flex-direction: row; gap: .3rem; overflow-x: auto; overscroll-behavior-x: contain;
+    margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scrollbar-width: none;
+  }
+  .cp-tabs::-webkit-scrollbar { display: none; }
+  .cp-tab { flex: none; min-width: 0; padding: .85rem 1rem 1.25rem; border-radius: 10px 10px 0 0; translate: 0 .55rem; box-shadow: inset 0 -7px 9px -7px rgba(30, 12, 3, .5); }
+  .cp-tab:hover { translate: 0 .3rem; }
+  .cp-tab[aria-selected="true"] { translate: 0 0; box-shadow: none; }
+  .cp-hoja { grid-row: 2; min-height: 0; padding: 2.2rem 1.2rem 1.8rem 3.2rem; background-image:
+    linear-gradient(90deg, transparent 2.5rem, var(--margen-c) 2.5rem calc(2.5rem + 1.5px), transparent calc(2.5rem + 1.5px)),
+    repeating-linear-gradient(transparent 0 calc(2.1rem - 1px), var(--renglon-c) calc(2.1rem - 1px) 2.1rem); }
+  .cp-ag { left: .75rem; }
+  .cp-ag i { width: .95rem; height: .95rem; }
+  .cp-it { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .cp-u { grid-column: auto; }
+
+  .du-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .du-fig { width: min(100%, 21rem); }
+
+  .lm-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js :is(.hj-t, .hj, .lapiz-n, .birome, .hj-consigna, .hj-ia, .hj-vos, .hj-ok) { opacity: 1; animation: none; }
+  .cp-tab, .cp-hoja::before, .du-b { transition: none; }
+}
+
+/* ======================== LA IDENTIDAD DE CLAUDE ===========================
+   Las mismas fichas de la caja de herramientas del inicio, en chico. */
+.cp-n { display: flex; align-items: center; gap: .75rem; }
+.cp-ic {
+  flex: none; width: 2.55rem; height: 2.55rem; border-radius: 8px; rotate: -3deg;
+  box-shadow: 0 0 0 2px var(--hoja), 0 3px 7px rgba(30, 12, 3, .32);
+}
+.cp-it:nth-child(even) .cp-ic { rotate: 2.5deg; }
+.cp-ic svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cp-ic--px svg { width: 1.8rem; height: auto; fill: currentColor; stroke: none; }
+.cp-ic--duet { box-shadow: 0 0 0 1px rgba(43, 26, 18, .2), 0 3px 7px rgba(30, 12, 3, .26); }
+.cp-ic--duet svg { width: 2.35rem; height: 2.35rem; }
+.cp-ic--duet .duet-sol { fill: #D97757; stroke: none; }
+.cp-ic--duet .duet-rulo { stroke-width: 1.9; }
+.cp-ic--px .cp-ojo { fill: #2B1A12; }
+.hj-vol { display: flex; align-items: center; gap: .75rem; }
+.hj-ic {
+  flex: none; width: 2.1rem; height: 2.1rem; border-radius: 6px; rotate: -4deg;
+  box-shadow: 0 0 0 2px rgba(245, 239, 224, .9), 0 5px 10px rgba(14, 6, 1, .45);
+}
+.hj-ic svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+/* ===================== EL BICHITO DE CLAUDE CODE ===========================
+   Camina abajo de todo mientras se baja por la página, de punta a punta.
+   Según la parte lleva algo: el lápiz, el aviso de Duet, el ticket del pedido.
+   Al final se sienta. Si se lo toca, salta. Es decoración: no tiene texto. */
+.bicho {
+  position: fixed; left: 0; bottom: 12px; z-index: 70; width: 118px;
+  translate: -160px 0; pointer-events: none; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 4px 5px rgba(14, 6, 1, .38));
+}
+.bicho svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bi-cuerpo, .bi-pata { fill: #D77757; }
+/* solo el cuerpo se toca: así nunca tapa un enlace */
+.bi-cuerpo { pointer-events: visiblePainted; cursor: pointer; }
+.bi-ojos { fill: #2B1A12; transform-box: fill-box; transform-origin: 50% 50%; animation: bi-parpadeo 4.6s infinite; }
+.bi-sombra { fill: rgba(20, 10, 4, .28); }
+.bi-pata { transform-box: fill-box; transform-origin: 50% 0; }
+.is-andando .bi-pata--a { animation: bi-paso .32s steps(1, end) infinite; }
+.is-andando .bi-pata--b { animation: bi-paso .32s steps(1, end) -.16s infinite; }
+.is-andando .bi-arriba { animation: bi-bote .32s steps(1, end) infinite; }
+@keyframes bi-paso { 50% { transform: scaleY(.45); } }
+@keyframes bi-bote { 50% { transform: translateY(-.6px); } }
+@keyframes bi-parpadeo { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.12); } }
+.bi-prop { display: none; }
+.bicho:is([data-zona="top"], [data-zona="servicios"], [data-zona="mapa"]) .bi-lapiz,
+.bicho[data-zona="duet"] .bi-alerta,
+.bicho:is([data-zona="pedido"], [data-zona="preguntas"]) .bi-ticket { display: inline; }
+.bi-alerta { transform-box: fill-box; animation: bi-aviso 1.1s ease-in-out infinite; }
+@keyframes bi-aviso { 50% { transform: translateY(-1px); } }
+/* al final de la página se sienta */
+.bicho[data-zona="contacto"]:not(.is-andando) .bi-patas { opacity: 0; }
+.bicho[data-zona="contacto"]:not(.is-andando) .bi-arriba { transform: translateY(1.6px); }
+.bicho.is-salto svg { animation: bi-salto .5s cubic-bezier(.3, 0, .4, 1); }
+@keyframes bi-salto { 40% { transform: translateY(-16px); } 70% { transform: translateY(0); } 84% { transform: translateY(-3px); } }
+
+@media (max-width: 860px) {
+  .bicho { width: 86px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transition: bottom .45s cubic-bezier(.3, .7, .2, 1); }
+  /* cuando aparece la barra de abajo, se sube arriba de ella */
+  body:has(#mbar.on) .bicho { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .bicho { display: none; } }
+@media print { .bicho { display: none; } }

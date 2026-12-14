@@ -1,16 +1,9 @@
 /* =========================================================================
-   Nicolás Debé · servicios de redes
-   Se apoya en style.css (tokens, nav, bloques, botones, bordes rasgados) y
-   suma lo propio de esta página: intro de papel, cursor, mockups en código
-   y las escenas con scroll. Todo lo que anima JS se ve igual sin JS.
+   Nicolás Debé · servicios · Redes
+   Lo propio de la página de redes: hero con las piezas que convergen en el
+   teléfono, manifiesto, método en tres paneles, hojas de servicios, anillo
+   de piezas, referencias y proceso. La base común está en areas.css.
    ========================================================================= */
-
-/* ------------------------------- LENIS ------------------------------------ */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
-
-.svc { background: var(--ink); }
 
 /* Red de seguridad: si GSAP no llega, lo que arranca oculto aparece igual. */
 @keyframes aparece { to { opacity: 1; } }
@@ -18,66 +11,6 @@ html.lenis, html.lenis body { height: auto; }
 .js .hero-phone { opacity: 0; }
 
 .gs .mk { opacity: 1; animation: none; }
-
-/* ================================ INTRO ==================================== */
-.intro { position: fixed; inset: 0; z-index: 300; display: none; pointer-events: none; }
-.intro-on .intro { display: block; pointer-events: auto; animation: intro-fuera 0s linear 2.4s forwards; }
-@keyframes intro-fuera { to { visibility: hidden; pointer-events: none; } }
-.intro-on body { overflow: hidden; }
-
-.intro-half { position: absolute; inset: -2px; will-change: transform; }
-.intro-half::after {
-  content: ""; position: absolute; inset: 0;
-  background: url("../../media/grano-polvo.webp") 0 0 / 720px auto;
-  filter: invert(1); mix-blend-mode: multiply; opacity: .22;
-}
-/* el mismo borde rasgado en las dos mitades: encastran exacto */
-.intro-top {
-  background: var(--cream);
-  clip-path: polygon(0 0, 100% 0, 100% 51%, 95% 49%, 90% 52.5%, 85% 50%, 80% 53%, 75% 49.5%, 70% 52%, 65% 47.5%, 60% 51%, 55% 48%, 50% 52.5%, 45% 49%, 40% 53%, 35% 48.5%, 30% 51.5%, 25% 47%, 20% 50.5%, 15% 48%, 10% 52%, 5% 49%, 0 51.5%);
-}
-.intro-bot {
-  background: var(--paper-deep);
-  clip-path: polygon(0 51.5%, 5% 49%, 10% 52%, 15% 48%, 20% 50.5%, 25% 47%, 30% 51.5%, 35% 48.5%, 40% 53%, 45% 49%, 50% 52.5%, 55% 48%, 60% 51%, 65% 47.5%, 70% 52%, 75% 49.5%, 80% 53%, 85% 50%, 90% 52.5%, 95% 49%, 100% 51%, 100% 100%, 0 100%);
-}
-.intro-txt {
-  position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
-  color: var(--forest); gap: .6rem;
-}
-.intro-txt .tag { color: var(--wood-deep); }
-.intro-txt b { font-size: clamp(4rem, 15vw, 13rem); line-height: .86; display: block; }
-.intro-skip {
-  position: absolute; right: var(--pad); bottom: 1.6rem;
-  background: none; border: 0; color: var(--forest); opacity: .6; cursor: pointer;
-}
-
-/* ================================ CURSOR =================================== */
-.cur {
-  position: fixed; left: 0; top: 0; z-index: 400;
-  width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
-  background: var(--cream); mix-blend-mode: difference;
-  pointer-events: none; display: none; align-items: center; justify-content: center;
-  transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .3s, opacity .3s;
-}
-html.has-cur .cur { display: flex; }
-html.has-cur, html.has-cur * { cursor: none !important; }
-.cur.is-link { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
-.cur.is-label { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--wood-bright); mix-blend-mode: normal; }
-.cur.is-gone { opacity: 0; }
-.cur-t {
-  font-family: Archivo, sans-serif; font-variation-settings: "wdth" 112; font-weight: 700;
-  font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
-  opacity: 0; transition: opacity .2s;
-}
-.cur.is-label .cur-t { opacity: 1; }
-
-/* ================================= NAV ===================================== */
-.nav-cta {
-  text-decoration: none; background: var(--wood-bright); color: var(--ink);
-  padding: .55rem .9rem; border-radius: 999px; white-space: nowrap;
-  transition: background .25s, transform .25s var(--ease);
-}
-.nav-cta:hover { background: var(--cream); transform: translateY(-2px); }
 
 /* ================================= HERO ==================================== */
 .s-hero {
@@ -124,10 +57,6 @@ html.has-cur, html.has-cur * { cursor: none !important; }
 
 /* --- escenario --- */
 .stage { position: relative; height: min(86svh, 800px); }
-.stage-disc {
-  position: absolute; left: 14%; top: 12%; width: 72%; aspect-ratio: 1; border-radius: 50%;
-  background: var(--wood); box-shadow: inset 0 -30px 60px rgba(8, 18, 12, .25);
-}
 .stage-cut {
   position: absolute; left: 50%; bottom: -3%; translate: -50% 0;
   height: 100%; width: auto; max-width: none;
@@ -217,22 +146,6 @@ html.has-cur, html.has-cur * { cursor: none !important; }
 .hero-phone-scr { position: relative; width: 100%; height: 100%; border-radius: 21px; overflow: hidden; background: var(--forest-deep); }
 .hero-phone-scr video { width: 100%; height: 100%; object-fit: cover; }
 .hero-phone-bar { position: absolute; left: .7rem; top: .7rem; font-size: .58rem; color: var(--cream); text-shadow: 0 1px 4px rgba(0,0,0,.6); }
-
-/* ============================= MARQUESINA ================================== */
-.svc-marquee-clip { position: relative; z-index: 3; overflow-x: clip; overflow-y: visible; }
-.svc-marquee {
-  position: relative; z-index: 3; overflow: hidden;
-  background: var(--wood-bright); color: var(--ink);
-  padding-block: clamp(.7rem, 1.6vw, 1.1rem);
-  rotate: -1.4deg; margin-block: -.9rem; width: 104%; margin-left: -2%;
-  box-shadow: var(--shadow-m);
-}
-.svc-marquee-track { display: flex; width: max-content; will-change: transform; }
-.svc-marquee-row {
-  display: flex; align-items: center; gap: 1.6rem; padding-right: 1.6rem; white-space: nowrap;
-  font-family: Anton, sans-serif; text-transform: uppercase; font-size: clamp(1.4rem, 3vw, 2.6rem); line-height: 1;
-}
-.svc-marquee-row i { font-style: normal; font-size: .6em; color: var(--forest); }
 
 /* ============================== MANIFIESTO ================================= */
 .s-mani { padding-top: clamp(5rem, 11vw, 9rem); }
@@ -658,68 +571,6 @@ html.has-cur, html.has-cur * { cursor: none !important; }
 .step-p h3 { margin: .4rem 0 0; font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1; }
 .step-p p { margin: .7rem 0 0; opacity: .85; }
 
-/* ================================ PLANES =================================== */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.8rem); align-items: stretch; }
-.plan {
-  position: relative; display: flex; flex-direction: column;
-  background: var(--cream); color: var(--forest);
-  padding: clamp(1.6rem, 3vw, 2.2rem); border-radius: 2px; box-shadow: var(--shadow-l);
-  rotate: var(--tilt, -1.4deg);
-  transition: rotate .4s var(--ease), translate .4s var(--ease), box-shadow .4s var(--ease);
-}
-.plan--mid { --tilt: 1.1deg; background: var(--forest); color: var(--cream); }
-.plan:last-child { --tilt: -.6deg; }
-.plan:hover { rotate: 0deg; translate: 0 -10px; box-shadow: 0 40px 80px rgba(8, 18, 12, .5); }
-.plan-k { color: var(--wood-deep); }
-.plan--mid .plan-k { color: var(--cyan); }
-.plan h3 { margin: .6rem 0 0; font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.9rem, 2.8vw, 2.6rem); line-height: .95; }
-.plan-d { margin: .8rem 0 0; opacity: .85; font-size: .95rem; }
-.plan-ls { list-style: none; padding: 0; margin: 1.3rem 0 1.6rem; display: grid; gap: .55rem; font-size: .95rem; }
-.plan-ls li { display: flex; gap: .55rem; padding-top: .55rem; border-top: 1px solid var(--rule-light); }
-.plan--mid .plan-ls li { border-color: var(--rule-dark); }
-.plan-ls li::before { content: "✦"; color: var(--wood); }
-.plan--mid .plan-ls li::before { color: var(--wood-bright); }
-.plan-go {
-  margin-top: auto; display: block; text-align: center; text-decoration: none;
-  background: var(--forest); color: var(--cream); padding: .95rem 1rem; border-radius: 2px;
-  font-family: "Archivo Black", sans-serif; font-size: .85rem;
-  transition: background .25s, color .25s;
-}
-.plan--mid .plan-go { background: var(--wood-bright); color: var(--ink); }
-.plan-go:hover { background: var(--wood-bright); color: var(--ink); }
-.plan--mid .plan-go:hover { background: var(--cream); }
-
-/* =============================== PREGUNTAS ================================= */
-.faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
-.faq details { border-top: 1px solid var(--rule-light); }
-.faq details:last-child { border-bottom: 1px solid var(--rule-light); }
-.faq summary {
-  list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; align-items: center;
-  padding: 1.25rem 0; font-family: "Archivo Black", sans-serif; font-size: clamp(1rem, 1.5vw, 1.2rem);
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
-  content: "+"; font-family: Anton, sans-serif; font-size: 1.8rem; line-height: 1; color: var(--wood);
-  transition: rotate .4s var(--ease);
-}
-.faq details[open] summary::after { rotate: 45deg; }
-.faq-a { overflow: hidden; }
-.faq-a p { margin: 0; padding-bottom: 1.3rem; max-width: 56ch; opacity: .85; }
-
-/* ================================ CIERRE =================================== */
-.s-end { padding-bottom: 2rem; }
-.s-end-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 2rem; align-items: end; }
-.s-end-t { margin: 0; font-size: clamp(3.4rem, 10.5vw, 10rem); line-height: .86; display: inline-block; white-space: nowrap; transform-origin: 0 100%; }
-.s-end-t .w { display: inline-block; }
-.s-end-t em { font-style: normal; color: var(--wood-bright); }
-.s-end-copy .lede { margin: 1.4rem 0 0; max-width: 40ch; opacity: .88; }
-.s-end-copy .hero-cta { margin-top: 2rem; }
-.s-end-fig { position: relative; height: clamp(360px, 48vw, 560px); }
-.s-end-fig .stage-disc { left: 8%; top: 10%; width: 84%; }
-.s-end-fig img { position: absolute; left: 50%; bottom: -2rem; translate: -50% 0; height: 100%; width: auto; max-width: none; filter: drop-shadow(0 30px 46px rgba(0, 0, 0, .5)); }
-.s-end .foot a { text-decoration: none; }
-.s-end .foot a:hover { color: var(--cyan-bright); }
-
 /* ================================ CELULAR ================================== */
 @media (max-width: 860px) {
   .s-hero-pin { min-height: auto; padding-top: 5.5rem; padding-bottom: 3rem; }
@@ -762,11 +613,6 @@ html.has-cur, html.has-cur * { cursor: none !important; }
   .proc-hilo { left: 1rem; width: 40px; margin-left: 0; }
   .step-p, .step-p[data-side] { width: calc(100% - 3.2rem); justify-self: end; rotate: 0deg; }
 
-  .plans { grid-template-columns: 1fr; }
-  .faq-grid { grid-template-columns: 1fr; }
-  .s-end-grid { grid-template-columns: 1fr; }
-  .s-end-fig { height: 340px; }
-  .nav-cta { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

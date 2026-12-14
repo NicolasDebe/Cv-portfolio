@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vera Nutricion - Bienvenidos</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- Ejemplo de «web vieja» para el antes y después de la página de Web de Nicolás Debé.
+     Está hecha a propósito así: sin celular, sin jerarquía y con todo lo que envejece mal. -->
+<style>
+body { margin: 0; background: #cfd3d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 6L6 0' stroke='%23c2c6c9' stroke-width='1'/%3E%3C/svg%3E"); font: 11px/1.45 Verdana, Geneva, sans-serif; color: #444; }
+a { color: #1f4fa3; }
+#todo { width: 960px; margin: 0 auto; background: #fff; box-shadow: 0 0 12px #8a8f93; }
+#cab { position: relative; height: 112px; background: linear-gradient(#a9d86f, #62a033 60%, #4f8a24); border-bottom: 4px solid #3b6b18; }
+#cab h1 { margin: 0; padding: 20px 0 0 26px; font: italic bold 42px/1 "Times New Roman", Times, serif; color: #fff; text-shadow: 2px 2px 3px #2d4d12; }
+#cab p { margin: 6px 0 0 28px; font: 13px Arial, sans-serif; color: #ffffcc; text-shadow: 1px 1px 1px #2d4d12; }
+#cab .hoja { position: absolute; right: 150px; top: 14px; width: 78px; height: 78px; border-radius: 0 70% 0 70%; background: radial-gradient(circle at 30% 30%, #d8f2a3, #78b443); border: 2px solid #fff; box-shadow: 2px 2px 4px #555; }
+#cab .redes { position: absolute; right: 22px; top: 22px; }
+#cab .redes span { display: inline-block; width: 26px; height: 26px; margin-left: 4px; border-radius: 4px; background: linear-gradient(#7d93c7, #3b5998); color: #fff; font: bold 16px/26px Georgia, serif; text-align: center; box-shadow: 1px 1px 2px #333; }
+#cab .redes span + span { background: linear-gradient(#9fdcf5, #2aa4d8); }
+#menu { height: 34px; background: linear-gradient(#6c95d0, #2c5297); border-bottom: 1px solid #1c3a70; }
+#menu a { float: left; padding: 0 18px; border-right: 1px solid #86a6da; font: bold 12px/34px Arial, sans-serif; color: #fff; text-decoration: none; text-shadow: 1px 1px 0 #1c3a70; }
+#menu a.on { background: linear-gradient(#f7c66a, #e08a1e); text-shadow: none; color: #4a2a00; }
+#aviso { padding: 5px 10px; background: #ffffcc; border-bottom: 1px dashed #d8c66a; color: #8a6d00; font: bold 11px Arial, sans-serif; white-space: nowrap; overflow: hidden; }
+#slider { position: relative; height: 250px; background: linear-gradient(#f3f8ea, #dfeccb); border-bottom: 1px solid #c9d6b4; }
+#slider h2 { position: absolute; left: 34px; top: 42px; width: 470px; margin: 0; font: bold 34px/1.1 "Times New Roman", Times, serif; color: #18306b; text-shadow: 2px 2px 2px #b9c6a5; }
+#slider p { position: absolute; left: 36px; top: 132px; width: 420px; margin: 0; font: 13px/1.5 Georgia, serif; color: #555; }
+#slider .img { position: absolute; right: 40px; top: 24px; width: 330px; height: 196px; border: 1px solid #aaa; background: #f4f4f4; box-shadow: 3px 3px 6px #999; }
+#slider .img span { position: absolute; left: 12px; top: 12px; padding: 2px 4px 2px 20px; border: 1px solid #ccc; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='1.5' y='2.5' width='13' height='11' fill='%23fff' stroke='%23999'/%3E%3Cpath d='M3 12l3-4 2 2 3-4 2 6z' fill='%2389b36b'/%3E%3Cpath d='M10 3l4 4' stroke='%23d33' stroke-width='1.6'/%3E%3C/svg%3E") 2px 50% no-repeat; font: 11px Arial, sans-serif; color: #777; }
+#slider .flechas { position: absolute; left: 0; right: 0; top: 104px; font: bold 34px Arial, sans-serif; color: rgba(0, 0, 0, .25); }
+#slider .flechas b { position: absolute; left: 8px; } #slider .flechas b + b { left: auto; right: 8px; }
+#slider .puntos { position: absolute; left: 36px; bottom: 18px; font-size: 16px; color: #62a033; letter-spacing: 4px; }
+#cuerpo { overflow: hidden; padding: 16px 14px 20px; }
+.col { float: left; }
+#izq { width: 190px; margin-right: 16px; }
+#centro { width: 500px; margin-right: 16px; }
+#der { width: 210px; }
+.caja { margin-bottom: 14px; border: 1px solid #c9d6b4; background: #f7faf1; }
+.caja h3 { margin: 0; padding: 5px 8px; background: linear-gradient(#8cc455, #5d9a2e); font: bold 12px Arial, sans-serif; color: #fff; }
+.caja div { padding: 8px; }
+.caja ul { margin: 0; padding: 0 0 0 16px; }
+.caja li { margin-bottom: 4px; }
+#centro h2 { margin: 0 0 6px; font: bold 20px "Times New Roman", Times, serif; color: #3b6b18; border-bottom: 2px dotted #8cc455; }
+#centro p { margin: 0 0 10px; text-align: justify; }
+.leer { font-weight: bold; font-size: 10px; }
+.obra { padding: 10px 8px; background: repeating-linear-gradient(135deg, #ffd400 0 12px, #222 12px 24px); text-align: center; }
+.obra span { display: inline-block; padding: 4px 6px; background: #fff; font: bold 11px Arial, sans-serif; color: #222; }
+.cal td { width: 22px; height: 18px; border: 1px solid #dfe8cf; text-align: center; font-size: 10px; background: #fff; }
+.cal th { font-size: 10px; color: #5d9a2e; }
+.cal .hoy { background: #ffeb99; font-weight: bold; }
+#pie { clear: both; padding: 10px 14px; background: linear-gradient(#5d6b4f, #3f4a35); font: 10px Arial, sans-serif; color: #dfe6d5; }
+#pie a { color: #fff; }
+</style>
+</head>
+<body>
+<div id="todo">
+  <div id="cab">
+    <h1>Vera Nutricion</h1>
+    <p>Nutricionista - Mendoza - Argentina</p>
+    <span class="hoja"></span>
+    <span class="redes"><span>f</span><span>t</span></span>
+  </div>
+  <div id="menu"><a class="on" href="#">Inicio</a><a href="#">Quienes Somos</a><a href="#">Servicios</a><a href="#">Galeria de Fotos</a><a href="#">Novedades</a><a href="#">Contacto</a></div>
+  <div id="aviso">*** BIENVENIDOS A NUESTRA NUEVA PAGINA WEB !!! *** PEDI TU TURNO POR TELEFONO DE LUNES A VIERNES *** SEGUINOS EN FACEBOOK ***</div>
+  <div id="slider">
+    <h2>Bienvenidos a nuestra página web</h2>
+    <p>En Vera Nutricion te ofrecemos un servicio integral de excelencia en nutricion para toda la familia. Hace click en Servicios para conocer mas !!</p>
+    <div class="img"><span>imagen_principal_final2.jpg</span></div>
+    <div class="flechas"><b>&laquo;</b><b>&raquo;</b></div>
+    <div class="puntos">&#9679;&#9675;&#9675;&#9675;</div>
+  </div>
+  <div id="cuerpo">
+    <div class="col" id="izq">
+      <div class="caja"><h3>Novedades</h3><div><ul><li><a href="#">Nueva pagina web!!</a></li><li><a href="#">Feliz dia del nutricionista</a></li><li><a href="#">Horarios de verano</a></li></ul></div></div>
+      <div class="caja"><h3>Calendario</h3><div><table class="cal"><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th></tr><tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>8</td><td>9</td><td class="hoy">10</td><td>11</td><td>12</td></tr><tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr></table></div></div>
+    </div>
+    <div class="col" id="centro">
+      <h2>Quienes Somos</h2>
+      <p>Somos un consultorio de nutricion ubicado en la provincia de Mendoza. Nuestro objetivo es brindar a nuestros pacientes una atencion personalizada y de calidad, con los mas altos estandares profesionales y un compromiso constante con la salud y el bienestar de toda la familia, acompañandolos en cada etapa del tratamiento. <a class="leer" href="#">Leer mas...</a></p>
+      <h2>Servicios</h2>
+      <p><a href="#">&raquo; Consultas nutricionales</a><br><a href="#">&raquo; Planes de alimentacion</a><br><a href="#">&raquo; Nutricion deportiva</a><br><a href="#">&raquo; Talleres y charlas</a></p>
+      <p>Para mas informacion no dude en comunicarse con nosotros a traves de nuestro formulario de contacto o por telefono en el horario de atencion. <a class="leer" href="#">Leer mas...</a></p>
+    </div>
+    <div class="col" id="der">
+      <div class="caja"><h3>Contacto</h3><div class="obra"><span>Formulario de contacto (en mantenimiento)</span></div></div>
+      <div class="caja"><h3>Facebook</h3><div style="height:70px;background:#eef1f7;color:#888;text-align:center;line-height:70px">Cargando...</div></div>
+    </div>
+  </div>
+  <div id="pie">&copy; 2014 Vera Nutricion - Todos los derechos reservados | Ultima actualizacion: marzo 2015 | <a href="#">Mapa del sitio</a> | Diseño: plantilla gratuita</div>
+</div>
+</body>
+</html>

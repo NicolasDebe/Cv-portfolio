@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>IA para equipos · Nicolás Debé</title>
+  <meta name="description" content="Talleres, flujos a medida y acompañamiento con Claude para equipos de comunicación, marcas e instituciones en Mendoza. De los proyectos a Claude Duet, sin humo y a medida." />
+  <meta name="author" content="Nicolás Debé" />
+  <meta name="theme-color" content="#7E4317" />
+  <link rel="canonical" href="https://nicolasdebe.github.io/Cv-portfolio/ia.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 C52 38 62 48 100 50 C62 52 52 62 50 100 C48 62 38 52 0 50 C38 48 48 38 50 0 Z' fill='%23D07B36'/%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nicolás Debé" />
+  <meta property="og:title" content="La IA escribe en lápiz · Nicolás Debé" />
+  <meta property="og:description" content="Talleres, flujos a medida y acompañamiento con Claude, de los proyectos a Claude Duet. La birome roja la tenés vos." />
+  <meta property="og:url" content="https://nicolasdebe.github.io/Cv-portfolio/ia.html" />
+  <meta property="og:image" content="https://nicolasdebe.github.io/Cv-portfolio/media/nicolas-hero.jpg" />
+  <meta property="og:locale" content="es_AR" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css?v=11" />
+  <link rel="stylesheet" href="assets/css/areas.css?v=3" />
+  <link rel="stylesheet" href="assets/css/ia.css?v=3" />
+  <!-- no se pinta hasta tener la hoja: la transición entre páginas la necesita -->
+  <link rel="expect" href="#top" blocking="render" />
+
+  <!-- La intro de papel sólo en la primera visita de la sesión y nunca con movimiento reducido.
+       Se decide antes de pintar para que no parpadee. Si se llega desde la mesa con una
+       transición, no hay intro: la hoja de cuaderno que se tocó en la mesa se vuelve esta. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('svc-intro')) {
+          d.classList.add('intro-on');
+        }
+      } catch (e) {}
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) return;
+        d.classList.remove('intro-on');
+        var papel = false;
+        try {
+          sessionStorage.setItem('svc-intro', '1');
+          papel = sessionStorage.getItem('vt-papel') === '1';
+          sessionStorage.removeItem('vt-papel');
+        } catch (err) {}
+        var act = window.navigation && navigation.activation;
+        var tipo = act && act.navigationType;
+        if (!papel || location.hash || (tipo !== 'push' && tipo !== 'replace')) return;
+        var destino = document.querySelector('[data-papel-destino]');
+        if (!destino) return;
+        destino.style.viewTransitionName = 'papel';
+        e.viewTransition.finished.finally(function () { destino.style.viewTransitionName = ''; });
+      });
+    })();
+  </script>
+</head>
+<body class="svc svc--ia" data-area="ia">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================================================================
+       INTRO · una hoja que se rasga
+       =================================================================== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-half intro-top"></div>
+    <div class="intro-half intro-bot"></div>
+    <div class="intro-txt">
+      <span class="tag">Mendoza · N.º 04</span>
+      <b class="display">IA</b>
+    </div>
+    <button class="intro-skip tag" type="button" id="introSkip" tabindex="-1">Saltar</button>
+  </div>
+
+  <!-- cursor propio, sólo con mouse -->
+  <div class="cur" id="cur" aria-hidden="true"><span class="cur-t" id="curT"></span></div>
+
+  <nav class="nav" id="nav" aria-label="Secciones">
+    <a class="nav-brand" href="index.html"><span class="dot"></span> Nicolás Debé</a>
+    <div class="nav-menu tag d-only">
+      <a href="#servicios">Servicios</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#duet">Duet</a>
+      <a class="nav-x" href="#pedido">Pedido</a>
+      <a class="nav-x" href="index.html">CV</a>
+    </div>
+    <div class="nav-acc">
+      <button class="nav-areas tag" id="navAreas" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Áreas</button>
+      <a class="nav-cta tag" id="navCta" href="#pedido" data-cur="Pedido"><span id="navCtaT">Armá tu pedido</span><b class="nav-n" id="navN" hidden>0</b></a>
+    </div>
+  </nav>
+
+  <main id="contenido">
+
+  <!-- ===================================================================
+       01 · LA HOJA · la IA escribe en lápiz, la birome roja es tuya
+       Gris lápiz: lo que escribe la IA. Rojo: el criterio de una persona,
+       que tacha el humo y escribe lo que hace falta decir.
+       =================================================================== -->
+  <header class="s-hj madera" id="top">
+    <div class="wrap hj-grid">
+      <div class="hj-copy">
+        <p class="hj-vol tag" id="hjVol"><span class="tool-tile t-terracotta hj-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><line x1="15" y1="2" x2="15" y2="11"/><line x1="15" y1="19" x2="15" y2="28"/><line x1="2" y1="15" x2="11" y2="15"/><line x1="19" y1="15" x2="28" y2="15"/><line x1="6" y1="6" x2="11" y2="11"/><line x1="19" y1="19" x2="24" y2="24"/><line x1="6" y1="24" x2="11" y2="19"/><line x1="19" y1="11" x2="24" y2="6"/><line x1="11" y1="3.5" x2="12.5" y2="9.5"/><line x1="19" y1="3.5" x2="17.5" y2="9.5"/><line x1="11" y1="26.5" x2="12.5" y2="20.5"/><line x1="19" y1="26.5" x2="17.5" y2="20.5"/></svg></span>Con Claude · para equipos, marcas e instituciones</p>
+        <h1 class="hj-t display" id="hjT"><span class="ln">La IA</span> <span class="ln">escribe</span> <span class="ln ln--lapiz" id="hjLapiz">en lápiz.</span></h1>
+        <p class="hj-baj" id="hjBaj">La birome roja la tenés vos. Le enseño a tu equipo a usar Claude con criterio, armo flujos para lo que se repite todas las semanas y acompaño hasta que funciona.</p>
+        <div class="hero-cta" id="hjCta">
+          <a class="btn btn--main" id="ctaMain" href="#pedido" data-cur="Pedido"><span>Armá tu pedido
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg>
+          </span></a>
+          <a class="btn btn--ghost" href="#mapa"><span>Ver el mapa de Claude</span></a>
+        </div>
+
+        <!-- la etiqueta del cuaderno -->
+        <dl class="etiq" id="etiq">
+          <div><dt>Materia</dt><dd>IA</dd></div>
+          <div><dt>Curso</dt><dd>Tu equipo</dd></div>
+          <div><dt>Taller</dt><dd>Nicolás Debé</dd></div>
+          <div><dt>Fecha</dt><dd id="hjFecha">Mendoza, 2026</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hj-fig" id="hjFig">
+        <div class="hj" id="hj" data-papel-destino>
+          <span class="hj-ag" aria-hidden="true"></span>
+          <p class="hj-consigna" id="hjConsigna"><b>Consigna para la IA:</b> <span id="hjConsignaT">posteo del Plan 30 de Vera Nutrición.</span></p>
+          <p class="hj-ia" id="hjIa"><span class="hj-mg hj-mg--ia" aria-hidden="true">IA</span><del class="tacha">En el vertiginoso mundo actual,</del><span class="nota-r"><b>humo</b></span> Vera Nutrición <del class="tacha">potencia tu bienestar con soluciones integrales de vanguardia.</del><span class="nota-r"><b>¿qué ofrece?</b></span> <del class="tacha">¡Un antes y un después en tu alimentación!</del><span class="nota-r nota-r--fin"><b>sin ¡!</b></span></p>
+          <p class="hj-vos" id="hjVos"><span class="hj-mg hj-mg--vos" aria-hidden="true">Vos</span><ins>Vera Nutrición abre el Plan 30: un mes para ordenar tus comidas. Arranca el lunes 4 de enero.</ins></p>
+          <p class="hj-ok" id="hjOk"><span>Va así</span><svg viewBox="0 0 60 30" aria-hidden="true"><path pathLength="1" d="M4 16 L19 26 L56 3" /></svg></p>
+          <p class="hj-pie">Ejemplo · Vera Nutrición es una marca inventada</p>
+        </div>
+
+        <!-- el lápiz de la IA y la birome roja de la mesa -->
+        <svg class="lapiz-n" id="lapizN" viewBox="0 0 600 44" aria-hidden="true">
+          <defs>
+            <linearGradient id="lpCuerpo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3E6B55" /><stop offset=".3" stop-color="#2C5141" /><stop offset=".34" stop-color="#24453A" />
+              <stop offset=".66" stop-color="#1F3B2E" /><stop offset=".7" stop-color="#18301F" /><stop offset="1" stop-color="#122519" />
+            </linearGradient>
+            <linearGradient id="lpMetal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E8D9A8" /><stop offset=".45" stop-color="#B99A55" /><stop offset="1" stop-color="#7C6430" />
+            </linearGradient>
+            <linearGradient id="lpGoma" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E9A9A0" /><stop offset="1" stop-color="#B9736B" />
+            </linearGradient>
+            <linearGradient id="lpMadera" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F0D3AA" /><stop offset="1" stop-color="#C79C68" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="5" width="56" height="34" rx="9" fill="url(#lpGoma)" />
+          <rect x="48" y="3" width="46" height="38" rx="2" fill="url(#lpMetal)" />
+          <path d="M58 3 V41 M66 3 V41 M76 3 V41 M84 3 V41" stroke="rgba(70,52,18,.45)" stroke-width="2" />
+          <rect x="94" y="3" width="408" height="38" fill="url(#lpCuerpo)" />
+          <path d="M502 3 C510 8 506 14 512 16 C506 19 510 25 502 30 C510 34 506 38 502 41 L560 25.5 L560 18.5 Z" fill="url(#lpMadera)" />
+          <path d="M552 17.2 L598 22 L552 26.8 C 555 24 555 20 552 17.2 Z" fill="#3C3E40" />
+          <text x="130" y="27.5" font-family="Courier Prime, monospace" font-size="13" letter-spacing="2" fill="rgba(232,217,168,.85)">HB · LÁPIZ DE LA IA</text>
+        </svg>
+        <img class="birome" id="birome" src="media/mesa/lapiz.webp" width="486" height="237" alt="" decoding="async" />
+        <figcaption class="sr-only">Ejemplo: un primer borrador de la IA lleno de frases hechas, corregido a mano en rojo por una persona. Vera Nutrición es una marca inventada.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       02 · TRES FORMAS · talleres, flujos y acompañamiento
+       Cada una en su papel: la hoja de carpeta, la milimetrada y el post-it.
+       Abajo, un flujo de punta a punta.
+       =================================================================== -->
+  <section class="block block--paper s-fm" id="servicios" aria-labelledby="fmT">
+    <div class="wrap">
+      <div class="head">
+        <span class="head-k tag"><i></i> Servicios</span>
+        <h2 class="head-t display" id="fmT" data-chars>Tres formas<br />de arrancar</h2>
+        <p class="head-s lede">Según dónde esté tu equipo con la IA. Se pueden combinar y todo se arma a medida.</p>
+      </div>
+
+      <div class="fm-grid">
+        <article class="fm fm--taller">
+          <p class="fm-sit mano">Tu equipo usa IA a ciegas</p>
+          <h3 class="fm-h">Talleres para equipos</h3>
+          <p class="fm-p">Un taller práctico, con las tareas reales del equipo y las herramientas que ya tienen. Cada persona se va con sus atajos armados, no con apuntes que nadie vuelve a leer.</p>
+          <ul class="fm-ls">
+            <li>Para empezar de cero o para ordenar lo que ya usan</li>
+            <li>Proyectos, conectores y skills, con casos del equipo</li>
+            <li>Reglas claras: qué se sube y qué no</li>
+          </ul>
+          <button class="sumar" type="button" data-sumar="i1" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+        </article>
+
+        <article class="fm fm--flujo">
+          <p class="fm-sit mano">Hacés lo mismo todas las semanas</p>
+          <h3 class="fm-h">Flujos a medida</h3>
+          <p class="fm-p">Busco lo que se repite, como el resumen del lunes, el informe del mes o las respuestas de siempre, y lo convierto en un flujo que arranca con un mensaje o solo.</p>
+          <ul class="fm-ls">
+            <li>Skills con tu estructura y tu tono</li>
+            <li>Conectados a tu mail, tu Drive y tu calendario</li>
+            <li>Explicados para que los use cualquiera del equipo</li>
+          </ul>
+          <button class="sumar" type="button" data-sumar="i2" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+        </article>
+
+        <article class="fm fm--acomp">
+          <p class="fm-sit mano">Probaste IA y quedó a medias</p>
+          <h3 class="fm-h">Acompañamiento</h3>
+          <p class="fm-p">Un tiempo trabajando al lado del equipo: miro cómo la usan, ajusto lo que no sale y sumo lo nuevo cuando sirve, como Claude Duet.</p>
+          <ul class="fm-ls">
+            <li>Revisión de lo que ya armaron</li>
+            <li>Ajustes sobre la marcha, con el trabajo real</li>
+            <li>Lo nuevo de Claude, sólo si les sirve</li>
+          </ul>
+          <button class="sumar" type="button" data-sumar="i3" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+        </article>
+      </div>
+
+      <!-- un flujo de punta a punta: gris lo que hace Claude, rojo lo que hace una persona -->
+      <div class="fl" id="fl">
+        <p class="fl-k tag">Así se ve un flujo · el resumen del lunes</p>
+        <ol class="fl-ls">
+          <li class="fl-p"><span class="fl-chip">Tarea programada</span><b>Lunes, 9 h</b><span>Claude junta los mails y la agenda de la semana.</span></li>
+          <li class="fl-p"><span class="fl-chip">Skill · resumen</span><b>La skill lo ordena</b><span>Con el formato de tu equipo.</span></li>
+          <li class="fl-p"><span class="fl-chip">Claude Docs</span><b>Queda el borrador</b><span>Cada uno suma lo suyo en un solo lugar.</span></li>
+          <li class="fl-p fl-p--vos"><span class="fl-chip">Una persona</span><b>Alguien revisa</b><span>Prioridades, datos y nombres. Siempre.</span></li>
+          <li class="fl-p"><span class="fl-chip">Gmail y Calendar</span><b>Sale al equipo</b><span>Con los pendientes de cada uno, agendados.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       03 · EL MAPA DE CLAUDE · la carpeta con separadores
+       Todo Claude, ordenado por lo que necesita un equipo.
+       Sin JS se leen todas las partes, una abajo de la otra.
+       =================================================================== -->
+  <section class="s-mapa madera" id="mapa" aria-labelledby="mapaT">
+    <div class="wrap">
+      <div class="head">
+        <span class="head-k tag"><i></i> Qué hay y para qué sirve</span>
+        <h2 class="head-t display" id="mapaT" data-chars>El mapa<br />de Claude</h2>
+        <p class="head-s lede">Todo lo que hoy hace Claude, ordenado por lo que necesita tu equipo: de la charla de todos los días a Claude Duet, el agente nuevo. En el taller vemos lo que les sirve, no todo.</p>
+      </div>
+
+      <div class="cp" id="cp">
+        <div class="cp-tabs" role="tablist" aria-label="Partes del mapa" id="cpTabs">
+          <button class="cp-tab" type="button" role="tab" id="cpt-pensar" aria-controls="cp-pensar" aria-selected="true" style="--sep: var(--sep-1)"><b>01</b> Pensar y escribir</button>
+          <button class="cp-tab" type="button" role="tab" id="cpt-producir" aria-controls="cp-producir" aria-selected="false" tabindex="-1" style="--sep: var(--sep-2)"><b>02</b> Producir piezas</button>
+          <button class="cp-tab" type="button" role="tab" id="cpt-conectar" aria-controls="cp-conectar" aria-selected="false" tabindex="-1" style="--sep: var(--sep-3)"><b>03</b> Conectar</button>
+          <button class="cp-tab" type="button" role="tab" id="cpt-solo" aria-controls="cp-solo" aria-selected="false" tabindex="-1" style="--sep: var(--sep-4)"><b>04</b> Que trabaje solo</button>
+          <button class="cp-tab" type="button" role="tab" id="cpt-construir" aria-controls="cp-construir" aria-selected="false" tabindex="-1" style="--sep: var(--sep-5)"><b>05</b> Construir</button>
+        </div>
+
+        <div class="cp-hoja">
+          <span class="cp-ag" aria-hidden="true"><i></i><i></i><i></i></span>
+
+          <article class="cp-pan" id="cp-pensar" role="tabpanel" aria-labelledby="cpt-pensar" style="--sep: var(--sep-1)">
+            <h3 class="cp-h"><b>01</b> Pensar y escribir</h3>
+            <ul class="cp-ls">
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><line x1="15" y1="2" x2="15" y2="11"/><line x1="15" y1="19" x2="15" y2="28"/><line x1="2" y1="15" x2="11" y2="15"/><line x1="19" y1="15" x2="28" y2="15"/><line x1="6" y1="6" x2="11" y2="11"/><line x1="19" y1="19" x2="24" y2="24"/><line x1="6" y1="24" x2="11" y2="19"/><line x1="19" y1="11" x2="24" y2="6"/><line x1="11" y1="3.5" x2="12.5" y2="9.5"/><line x1="19" y1="3.5" x2="17.5" y2="9.5"/><line x1="11" y1="26.5" x2="12.5" y2="20.5"/><line x1="19" y1="26.5" x2="17.5" y2="20.5"/></svg></span><span>Claude</span></h4><p class="cp-d">La conversación, en la web, en la compu y en el celular.</p><p class="cp-u">Borradores, ideas, resúmenes y traducciones.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M4 9v14h22V11H14l-2-3H4z"/><path d="M4 13h22"/></svg></span><span>Proyectos</span></h4><p class="cp-d">Una carpeta con documentos e instrucciones: cada charla arranca sabiendo de qué se trata.</p><p class="cp-u">El manual de estilo y los datos de la institución, siempre a mano.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M9 4h12v22l-6-5-6 5z"/></svg></span><span>Memoria</span></h4><p class="cp-d">Se acuerda de lo que hablaron en otras charlas, y podés revisar qué guarda.</p><p class="cp-u">No volver a explicar quién sos cada lunes.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><circle cx="13" cy="13" r="7"/><path d="M18.2 18.2 25 25"/></svg></span><span>Investigación</span></h4><p class="cp-d">Busca en la web y en tus fuentes, y arma un informe con los enlaces.</p><p class="cp-u">Antecedentes de un tema antes de una reunión.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><rect x="11" y="4" width="8" height="14" rx="4"/><path d="M7 14a8 8 0 0 0 16 0M15 22v4M11 26h8"/></svg></span><span>Voz</span></h4><p class="cp-d">Le hablás en vez de escribirle, desde el celular.</p><p class="cp-u">Dictar una idea en la calle, antes de que se pierda.</p></li>
+            </ul>
+          </article>
+
+          <article class="cp-pan" id="cp-producir" role="tabpanel" aria-labelledby="cpt-producir" style="--sep: var(--sep-2)">
+            <h3 class="cp-h"><b>02</b> Producir piezas</h3>
+            <ul class="cp-ls">
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><rect x="4" y="6" width="22" height="18" rx="2"/><path d="M4 11h22M15 14v7M11.5 17.5h7"/></svg></span><span>Artifacts</span></h4><p class="cp-d">Páginas, tableros y herramientas chicas que se arman en el chat y se comparten con un link.</p><p class="cp-u">El cronograma del evento, para que todos lo consulten.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M8 4h10l5 5v17H8zM18 4v5h5M11.5 14h8M11.5 18h8M11.5 22h5"/></svg></span><span>Claude Docs</span></h4><p class="cp-d">Documentos que el equipo edita y comenta.</p><p class="cp-u">El plan del mes, con los comentarios de todos en un solo lugar.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><rect x="4" y="5" width="22" height="15" rx="1.5"/><path d="M15 20v5M10.5 26h9M9 15.5l4-4 3 3 5-5"/></svg></span><span>Claude Slides</span></h4><p class="cp-d">Presentaciones armadas a partir de tu contenido.</p><p class="cp-u">El informe del mes, en diapositivas.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M5 25l3-8L20 5l5 5-12 12z"/><path d="M8 17l5 5M18 7l5 5"/></svg></span><span>Claude Design</span></h4><p class="cp-d">Piezas visuales y prototipos que se exportan a PDF, PowerPoint o Canva.</p><p class="cp-u">Un primer boceto para charlarlo con quien diseña.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><rect x="5" y="6" width="20" height="18" rx="1.5"/><path d="M5 12h20M5 18h20M12 6v18"/></svg></span><span>Excel y PowerPoint</span></h4><p class="cp-d">Claude adentro de Office: lee una planilla y la convierte en presentación.</p><p class="cp-u">Los números del año, contados en diapositivas.</p></li>
+            </ul>
+          </article>
+
+          <article class="cp-pan" id="cp-conectar" role="tabpanel" aria-labelledby="cpt-conectar" style="--sep: var(--sep-3)">
+            <h3 class="cp-h"><b>03</b> Conectar tus herramientas</h3>
+            <ul class="cp-ls">
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M11 4v6M19 4v6M8 10h14v5a7 7 0 0 1-14 0zM15 22v4"/></svg></span><span>Conectores</span></h4><p class="cp-d">Claude entra a Gmail, Drive, Calendar, Slack, Notion o Canva, con tu permiso.</p><p class="cp-u">Encontrar el mail del evento sin salir de la charla.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><rect x="6" y="4" width="18" height="22" rx="2"/><path d="M10 11l2 2 3-4M17.5 11H20M10 18.5l2 2 3-4M17.5 18.5H20"/></svg></span><span>Skills</span></h4><p class="cp-d">Instrucciones guardadas para tareas que se repiten. Claude las usa cuando hacen falta.</p><p class="cp-u">Tu formato de informe y tu estilo, escritos una sola vez.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M6 10h5a3 3 0 1 1 6 0h5v5a3 3 0 1 1 0 6v4H6z"/></svg></span><span>Plugins</span></h4><p class="cp-d">Paquetes que juntan skills, conectores y agentes para un área entera.</p><p class="cp-u">Las herramientas de todo el equipo, instaladas de una vez.</p></li>
+            </ul>
+          </article>
+
+          <article class="cp-pan" id="cp-solo" role="tabpanel" aria-labelledby="cpt-solo" style="--sep: var(--sep-4)">
+            <h3 class="cp-h"><b>04</b> Que trabaje solo, con permiso</h3>
+            <ul class="cp-ls">
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M4 9v14h22V11H14l-2-3H4z"/><path d="M15 14.5v6M12 17.5h6"/></svg></span><span>Cowork, ahora en Claude</span></h4><p class="cp-d">Trabaja con archivos y carpetas de tu compu: ordena, resume y arma entregables, también en tareas programadas.</p><p class="cp-u">Que el lunes a las 9 esté listo el resumen de la semana.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><rect x="4" y="6" width="22" height="18" rx="2"/><path d="M4 11h22M14 14.5v8l2.4-2.3 2.2 3.6 1.6-.9-2.2-3.6 3.2-.4z"/></svg></span><span>Claude in Chrome</span></h4><p class="cp-d">Navega por vos: entra a páginas, junta datos y completa formularios.</p><p class="cp-u">Juntar en una planilla los datos de varias páginas.</p></li>
+              <li class="cp-it cp-it--nuevo"><h4 class="cp-n"><span class="tool-tile t-duet cp-ic cp-ic--duet" aria-hidden="true"><svg viewBox="0 0 30 30"><path class="duet-sol" d="M15 3.4C21.1 3.2 25.6 7.7 25.4 13.6 25.2 19.6 20.7 24.4 14.6 24.3 8.7 24.2 4.4 19.6 4.6 13.4 4.8 7.6 9.3 3.6 15 3.4Z"/><path class="duet-rulo" d="M1.8 19.4C3.4 19 4.7 18.5 6 18.3C9.9 18.1 12.3 12.6 10.9 10.4C10 8.9 7.4 9.4 7.7 12C8 15.6 9.7 18.3 11.7 18.3C15.6 18.1 18 12.6 16.6 10.4C15.7 8.9 13.1 9.4 13.4 12C13.7 15.6 15.4 18.3 17.4 18.3C21.3 18.1 23.7 12.6 22.3 10.4C21.4 8.9 18.8 9.4 19.1 12C19.4 15.6 21.1 18.3 23.1 18.3C25 18.3 26.8 17.2 28 15.6"/></svg></span><span>Claude Duet <span class="cp-nuevo">Nuevo</span></span></h4><p class="cp-d">Un agente aparte que te escribe primero: mira el mail y el calendario, avisa lo urgente y deja borradores para aprobar.</p><p class="cp-u">Que no se pierda ningún mail importante. <a href="#duet">Cómo trabaja ↓</a></p></li>
+            </ul>
+          </article>
+
+          <article class="cp-pan" id="cp-construir" role="tabpanel" aria-labelledby="cpt-construir" style="--sep: var(--sep-5)">
+            <h3 class="cp-h"><b>05</b> Construir</h3>
+            <ul class="cp-ls">
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic cp-ic--px" aria-hidden="true"><svg viewBox="-1 -2 20 14"><path d="M3 0h12v2H3zM3 2h2v2H3zM6 2h6v2H6zM13 2h2v2h-2zM1 4h16v2H1zM3 6h12v2H3zM4 8h1v2H4zM6 8h1v2H6zM11 8h1v2h-1zM13 8h1v2h-1z"/><path class="cp-ojo" d="M5 2h1v2H5zM12 2h1v2h-1z"/></svg></span><span>Claude Code</span></h4><p class="cp-d">Programa con vos webs, automatizaciones y herramientas internas, desde la terminal, la compu o el navegador.</p><p class="cp-u">Esta web: la armé con Claude Code.</p></li>
+              <li class="cp-it"><h4 class="cp-n"><span class="tool-tile t-terracotta cp-ic" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M12 5c-4 0-3 8-6 10 3 2 2 10 6 10M18 5c4 0 3 8 6 10-3 2-2 10-6 10"/></svg></span><span>La plataforma para desarrolladores</span></h4><p class="cp-d">La API y los agentes propios, para poner a Claude adentro de tus sistemas.</p><p class="cp-u">Cuando el flujo ya no entra en una app, lo sumamos con quien maneja sistemas.</p></li>
+            </ul>
+          </article>
+
+          <p class="cp-pie tag">Mapa actualizado en diciembre de 2026 · Algunas funciones piden un plan pago<br />Claude, Claude Code y Claude Duet son marcas de Anthropic. Trabajo con sus herramientas; no represento a Anthropic.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       04 · LO NUEVO · Claude Duet, la IA que te escribe primero
+       Una recreación con datos inventados: no es la app real.
+       =================================================================== -->
+  <section class="block block--ink s-du" id="duet" aria-labelledby="duT">
+    <div class="wrap du-grid">
+      <div class="du-copy">
+        <div class="head">
+          <span class="head-k tag"><i></i> Lo nuevo · Claude Duet</span>
+          <h2 class="head-t display" id="duT" data-chars>La IA que<br />te escribe<br />primero</h2>
+          <p class="head-s lede">Duet salió de la etapa de prueba en diciembre de 2026. Es una app aparte: mira las herramientas que le conectás, como el mail y el calendario, te avisa lo urgente y te deja borradores listos. Nada sale sin tu OK.</p>
+        </div>
+        <ul class="du-ls">
+          <li><b>Mails que no se pierden.</b> Te avisa cuando alguien espera una respuesta y ya la tiene en borrador.</li>
+          <li><b>La semana ordenada antes del lunes.</b> Cruza el calendario con lo que falta entregar.</li>
+          <li><b>Vos decidís qué mira.</b> En el acompañamiento lo configuramos juntos: qué conecta, qué no y qué hace sin preguntar.</li>
+        </ul>
+        <button class="sumar" type="button" data-sumar="i3" aria-pressed="false"><span class="sumar-a">Sumar acompañamiento al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+      </div>
+
+      <figure class="du-fig" id="duFig">
+        <div class="du-tel">
+          <div class="du-pant">
+            <div class="du-est" aria-hidden="true"><span>8:02</span><svg viewBox="0 0 54 12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z" fill="currentColor"/><path d="M22 4.6a8 8 0 0 1 10 0M24.2 7a4.6 4.6 0 0 1 5.6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="27" cy="9.6" r="1.2" fill="currentColor"/><rect x="36.5" y="2.5" width="14" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="38" y="4" width="9.5" height="4.5" rx="1" fill="currentColor"/><path d="M52 5v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+            <span class="du-isla" aria-hidden="true"></span>
+            <div class="du-app">
+              <p class="du-cab"><b>Duet</b><span>Lunes · tu mañana</span></p>
+              <p class="du-sal">Buen día. Esto encontré mientras dormías:</p>
+              <ul class="du-cs">
+                <li class="du-c" id="duC1">
+                  <span class="du-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
+                  <div class="du-ct"><b>Reunión movida</b><span>El proveedor pasó la reunión al martes a las 10, y a esa hora ya tenés la charla en la escuela.</span></div>
+                  <div class="du-acc" id="duAcc"><button class="du-b du-b--si" type="button" id="duVer" aria-expanded="false" aria-controls="duBorr">Ver borrador</button></div>
+                  <div class="du-borr" id="duBorr" hidden>
+                    <p class="du-bt">«Hola, gracias por avisar. El martes a las 10 tengo una charla. ¿Podemos hacerla a las 12?»</p>
+                    <div class="du-acc"><button class="du-b du-b--si" type="button" id="duOk">Aprobar y enviar</button><button class="du-b" type="button" id="duNo">Ahora no</button></div>
+                  </div>
+                  <p class="du-listo" id="duListo" role="status"></p>
+                </li>
+                <li class="du-c">
+                  <span class="du-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+                  <div class="du-ct"><b>Newsletter del viernes</b><span>Faltan dos secciones. Te dejé la lista de lo que hay y lo que falta.</span></div>
+                </li>
+                <li class="du-c">
+                  <span class="du-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+                  <div class="du-ct"><b>Inscripción al Plan 30</b><span>Cierra el jueves. Cuatro personas preguntaron y nadie les respondió. ¿Les escribo?</span></div>
+                </li>
+              </ul>
+            </div>
+            <p class="du-comp" aria-hidden="true"><span>Pedile algo a Duet…</span><i><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg></i></p>
+            <span class="du-home" aria-hidden="true"></span>
+          </div>
+        </div>
+        <figcaption class="du-cap">Recreación con datos inventados: no es la app real y no se manda nada.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       05 · MENOS HUMO · lo que conviene saber antes de arrancar
+       Las frases hechas sólo aparecen tachadas, y en rojo: criterio.
+       =================================================================== -->
+  <section class="block block--cream s-lm" id="limites" aria-labelledby="lmT">
+    <div class="wrap">
+      <p class="lm-humo" aria-label="Frases que no vas a escuchar en el taller"><del>Potenciá tu marca</del> <del>IA de vanguardia</del> <del>Llevá tu equipo al siguiente nivel</del> <del>Desbloqueá tu potencial</del> <del>Soluciones integrales</del></p>
+      <div class="lm-grid">
+        <div class="head">
+          <span class="head-k tag"><i></i> Antes de arrancar</span>
+          <h2 class="head-t display" id="lmT" data-chars>Menos<br />humo</h2>
+          <p class="head-s lede">Lo que conviene saber de la IA, dicho de frente. Con esto en claro, rinde.</p>
+        </div>
+        <ol class="lm-ls">
+          <li><b>No sabe de tu tema más que vos.</b><span class="lm-r">escribe rápido sobre lo que le das</span></li>
+          <li><b>Se equivoca con seguridad.</b><span class="lm-r">por eso siempre revisa una persona</span></li>
+          <li><b>No tiene tu voz de entrada.</b><span class="lm-r">la aprende de lo que ya escribiste</span></li>
+          <li><b>No reemplaza a tu equipo.</b><span class="lm-r">le saca de encima lo repetido</span></li>
+          <li><b>No todo se sube.</b><span class="lm-r">armamos reglas para tus datos</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       06 · PEDIDO A MEDIDA · sin planes ni precios de lista
+       Con JS se arma con situaciones por área y se imprime en un ticket.
+       Sin JS queda un formulario simple que abre WhatsApp.
+       =================================================================== -->
+  <section class="block s-ped" id="pedido" aria-labelledby="pedT">
+    <div class="wrap">
+      <div class="head">
+        <span class="head-k tag"><i></i> Pedido a medida</span>
+        <h2 class="head-t display" id="pedT" data-chars>Armá tu<br />pedido</h2>
+        <p class="head-s lede">Sin planes cerrados ni precios de lista. <span class="con-armado">Marcá lo que te pasa, se imprime en el ticket y me lo mandás.</span><span class="sin-armado">Contame qué necesitás y me llega por WhatsApp.</span> Con eso te armo una propuesta a medida.</p>
+      </div>
+
+      <div class="ped" id="ped">
+        <form class="ped-form" id="pedForm" action="https://wa.me/542613464301" method="get" target="_blank">
+          <div id="pedArmado" hidden></div>
+          <fieldset class="ped-paso">
+            <legend class="ped-q"><b class="ped-num" aria-hidden="true"><span class="con-armado">04</span><span class="sin-armado">01</span></b> <span class="con-armado">Para terminar</span><span class="sin-armado">Contame qué necesitás</span> <small class="con-armado">Todo es opcional.</small></legend>
+            <div class="ped-campos">
+              <label class="ped-campo con-armado"><span class="tag">Tu nombre</span><input type="text" id="pedNombre" autocomplete="name" maxlength="60" /></label>
+              <label class="ped-campo con-armado"><span class="tag">Web o cuenta para mirar</span><input type="text" id="pedLink" inputmode="url" autocomplete="url" maxlength="200" placeholder="@tucuenta o tuweb.com" /></label>
+              <label class="ped-campo ped-campo--ancho"><span class="tag"><span class="con-armado">Algo más que quieras contarme</span><span class="sin-armado">Tu mensaje</span></span><textarea id="pedNota" name="text" rows="4" maxlength="600" placeholder="Qué hace tu equipo y qué necesitás"></textarea></label>
+            </div>
+          </fieldset>
+          <button class="btn btn--main ped-enviar" type="submit"><span>Mandar por WhatsApp
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg>
+          </span></button>
+        </form>
+
+        <aside class="ped-tk" id="pedTk" aria-label="Tu pedido"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       07 · PREGUNTAS
+       =================================================================== -->
+  <section class="block block--paper s-faq" id="preguntas" aria-labelledby="faqT">
+    <div class="wrap faq-grid">
+      <div class="head">
+        <span class="head-k tag"><i></i> Preguntas frecuentes</span>
+        <h2 class="head-t display" id="faqT" data-chars>Antes de<br />escribirme</h2>
+      </div>
+
+      <div class="faq" id="faq">
+        <details>
+          <summary>¿Hace falta saber programar?</summary>
+          <div class="faq-a"><p>No. Casi todo se usa desde la app de Claude, en la compu o en el celular. Claude Code entra en juego sólo si hay que construir algo.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué plan de Claude necesitamos?</summary>
+          <div class="faq-a"><p>Depende de lo que vayamos a usar. Mucho anda con el plan gratuito; otras cosas, como Duet o el trabajo con archivos de la compu, piden un plan pago. Te lo digo antes de arrancar, para que no pagues de más.</p></div>
+        </details>
+        <details>
+          <summary>Ya usamos otra IA: ¿sirve igual?</summary>
+          <div class="faq-a"><p>Sí. Lo que enseño es criterio: cómo pedir, cómo revisar y qué conviene automatizar, y eso sirve con cualquier herramienta. Trabajo con Claude porque es la que uso todos los días.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué pasa con los datos de la institución?</summary>
+          <div class="faq-a"><p>Antes de arrancar armamos reglas: qué se puede subir, qué no y desde qué cuenta. Para equipos conviene un plan de equipo, que suma controles de administración.</p></div>
+        </details>
+        <details>
+          <summary>¿Por qué no hay precios?</summary>
+          <div class="faq-a"><p>Porque no vendo paquetes cerrados: cada propuesta se arma con vos, según lo que necesites. <a href="#pedido">Armá tu pedido</a>, mandámelo y te respondo con una propuesta y un presupuesto a medida.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===================================================================
+       08 · CIERRE
+       =================================================================== -->
+  <footer class="block block--ink s-end" id="contacto">
+    <div class="wrap s-end-grid">
+      <div class="s-end-copy">
+        <h2 class="s-end-t display" id="endT"><span class="w">Hablemos</span><em>.</em></h2>
+        <p class="lede">Contame qué hace tu equipo con la IA, o qué no hace todavía. Te respondo por WhatsApp.</p>
+        <div class="avail tag"><i></i> Tomando trabajos nuevos</div>
+        <div class="hero-cta">
+          <a class="btn btn--main" id="ctaEnd" href="https://wa.me/542613464301?text=Hola%20Nicol%C3%A1s%2C%20quiero%20un%20presupuesto%20para%20IA" target="_blank" rel="noopener" data-cur="WhatsApp">
+            <span>Escribime por WhatsApp
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg>
+            </span>
+          </a>
+          <a class="btn btn--ghost" href="mailto:nicodebe05@gmail.com"><span>Mandame un mail</span></a>
+        </div>
+      </div>
+      <div class="s-end-fig" aria-hidden="true">
+        <span class="stage-disc"></span>
+        <img src="media/nicolas-recorte.webp" alt="" width="820" height="1226" loading="lazy" />
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="foot tag">
+        <span>© 2026 · Nicolás Debé</span>
+        <a href="index.html">Ver el CV completo →</a>
+        <span>@nicolasdebe_</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- barra de acción fija, sólo celular -->
+  <div class="m-bar m-only" id="mbar">
+    <div class="m-bar-txt">
+      <b id="mbarT">Armá tu pedido</b>
+      <span class="tag" id="mbarS">Sin planes: a medida</span>
+    </div>
+    <a class="btn btn--main" id="mbarBtn" href="#pedido"><span>Armar</span></a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js" defer></script>
+  <script src="assets/js/areas.js?v=5" defer></script>
+  <script src="assets/js/ia.js?v=2" defer></script>
+</body>
+</html>

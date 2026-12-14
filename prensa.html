@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Prensa y redacción · Nicolás Debé</title>
+  <meta name="description" content="Gacetillas y distribución a medios, cobertura de eventos y clipping, notas y ghostwriting, y newsletter en Mendoza. Escrito como lo necesita un periodista. Todo se cotiza a medida." />
+  <meta name="author" content="Nicolás Debé" />
+  <meta name="theme-color" content="#ECE7DA" />
+  <link rel="canonical" href="https://nicolasdebe.github.io/Cv-portfolio/prensa.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 C52 38 62 48 100 50 C62 52 52 62 50 100 C48 62 38 52 0 50 C38 48 48 38 50 0 Z' fill='%23D07B36'/%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nicolás Debé" />
+  <meta property="og:title" content="Que te publiquen · Nicolás Debé" />
+  <meta property="og:description" content="Prensa y redacción en Mendoza: gacetillas, coberturas, notas con tu firma y newsletter. Sin planes ni precios de lista." />
+  <meta property="og:url" content="https://nicolasdebe.github.io/Cv-portfolio/prensa.html" />
+  <meta property="og:image" content="https://nicolasdebe.github.io/Cv-portfolio/media/nicolas-hero.jpg" />
+  <meta property="og:locale" content="es_AR" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="media/prensa/retrato-trama.webp" />
+
+  <link rel="stylesheet" href="assets/css/style.css?v=8" />
+  <link rel="stylesheet" href="assets/css/areas.css?v=3" />
+  <link rel="stylesheet" href="assets/css/prensa.css?v=2" />
+  <!-- no se pinta hasta tener la tapa: la transición entre páginas la necesita -->
+  <link rel="expect" href="#top" blocking="render" />
+
+  <!-- La intro de papel sólo en la primera visita de la sesión y nunca con movimiento reducido.
+       Se decide antes de pintar para que no parpadee. Si se llega desde otra área con una
+       transición, no hay intro: el diario que se tocó en la mesa se vuelve esta tapa. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('svc-intro')) {
+          d.classList.add('intro-on');
+        }
+      } catch (e) {}
+      window.addEventListener('pagereveal', function (e) {
+        if (!e.viewTransition) return;
+        d.classList.remove('intro-on');
+        var papel = false;
+        try {
+          sessionStorage.setItem('svc-intro', '1');
+          papel = sessionStorage.getItem('vt-papel') === '1';
+          sessionStorage.removeItem('vt-papel');
+        } catch (err) {}
+        var act = window.navigation && navigation.activation;
+        var tipo = act && act.navigationType;
+        if (!papel || location.hash || (tipo !== 'push' && tipo !== 'replace')) return;
+        var destino = document.querySelector('[data-papel-destino]');
+        if (!destino) return;
+        destino.style.viewTransitionName = 'papel';
+        e.viewTransition.finished.finally(function () { destino.style.viewTransitionName = ''; });
+      });
+    })();
+  </script>
+</head>
+<body class="svc svc--prensa" data-area="prensa">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================================================================
+       INTRO · una hoja que se rasga
+       =================================================================== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-half intro-top"></div>
+    <div class="intro-half intro-bot"></div>
+    <div class="intro-txt">
+      <span class="tag">Mendoza · N.º 02</span>
+      <b class="display">Prensa</b>
+    </div>
+    <button class="intro-skip tag" type="button" id="introSkip" tabindex="-1">Saltar</button>
+  </div>
+
+  <!-- cursor propio, sólo con mouse -->
+  <div class="cur" id="cur" aria-hidden="true"><span class="cur-t" id="curT"></span></div>
+
+  <nav class="nav" id="nav" aria-label="Secciones">
+    <a class="nav-brand" href="index.html"><span class="dot"></span> Nicolás Debé</a>
+    <div class="nav-menu tag d-only">
+      <a href="#recorrido">Recorrido</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#pruebas">Pruebas</a>
+      <a class="nav-x" href="#pedido">Pedido</a>
+      <a class="nav-x" href="index.html">CV</a>
+    </div>
+    <div class="nav-acc">
+      <button class="nav-areas tag" id="navAreas" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Áreas</button>
+      <a class="nav-cta tag" id="navCta" href="#pedido" data-cur="Pedido"><span id="navCtaT">Armá tu pedido</span><b class="nav-n" id="navN" hidden>0</b></a>
+    </div>
+  </nav>
+
+  <main id="contenido">
+
+  <!-- ===================================================================
+       01 · TAPA · una gacetilla que llega con autoelogio y sale corregida
+       =================================================================== -->
+  <header class="s-tapa" id="top" data-papel-destino>
+    <div class="wrap">
+      <div class="tapa-folio tag">
+        <span>Mendoza<span class="tapa-fecha"> · <span id="tapaFecha">edición a medida</span></span></span>
+        <b>Prensa y redacción</b>
+        <span>N.º 02 · Sin precio de tapa</span>
+      </div>
+
+      <div class="tapa-grid">
+        <div class="tapa-copy">
+          <p class="tapa-vol" id="tapaVol">Para marcas, instituciones y profesionales</p>
+          <h1 class="tapa-t display" id="tapaT">
+            <span class="ln">Que te</span>
+            <span class="ln">publiquen</span>
+          </h1>
+          <p class="tapa-baj" id="tapaBaj">
+            Escribo tu noticia como la necesita un periodista, la mando a quien cubre tu tema
+            y te junto todo lo que salió.
+          </p>
+          <div class="hero-cta" id="tapaCta">
+            <a class="btn btn--main" id="ctaMain" href="#pedido" data-cur="Pedido">
+              <span>Armá tu pedido
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg>
+              </span>
+            </a>
+            <a class="btn btn--ghost" href="#recorrido"><span>Ver el recorrido</span></a>
+          </div>
+          <p class="tapa-firma tag" id="tapaFirma">Por <b>Nicolás Debé</b> <span>·</span> Asistente en Medios Digitales (UCA)</p>
+        </div>
+
+        <div class="tapa-fig" id="tapaFig">
+          <figure class="tapa-foto" id="tapaFoto">
+            <img src="media/prensa/retrato-trama.webp" width="1280" height="1913" fetchpriority="high"
+                 alt="Retrato de Nicolás Debé con micrófono de corbata, impreso en trama de puntos como una foto de diario." />
+            <figcaption class="tapa-cred">Foto: archivo personal</figcaption>
+          </figure>
+
+          <!-- la gacetilla: así llega un borrador y así lo corrijo (marca de ejemplo) -->
+          <article class="gac" id="gac" aria-label="Ejemplo: un borrador de gacetilla corregido a mano">
+            <span class="cinta" aria-hidden="true"></span>
+            <p class="gac-h"><span>Gacetilla de prensa</span><span>Borrador</span></p>
+            <span class="gac-sello" aria-hidden="true">Ejemplo</span>
+
+            <div class="gac-fila gac-fila--nuevo">
+              <ins class="mano gac-vol" data-m="7">Godoy Cruz</ins>
+              <ins class="mano gac-nuevo" data-m="8">Charla gratis sobre viandas escolares</ins>
+            </div>
+            <div class="gac-fila">
+              <span class="mano gac-nota" data-m="2">¿Cuál es la noticia?</span>
+              <p class="gac-t"><del class="tacha" data-m="1">Vera Nutrición, líder en nutrición innovadora, lanza su revolucionario Plan 30</del></p>
+            </div>
+            <div class="gac-fila">
+              <p class="gac-p"><del class="tacha" data-m="3">Nos complace anunciar que</del> Vera Nutrición, <del class="tacha" data-m="4">una propuesta única en Mendoza,</del> presenta una charla <del class="tacha" data-m="5">que marca un antes y un después</del> sobre la alimentación de los chicos.</p>
+            </div>
+            <div class="gac-fila gac-fila--va">
+              <span class="gac-va">
+                <svg class="gac-llave" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path class="trazo" data-m="6" d="M20 3 C 9 4, 12 18, 11 34 C 10 44, 6 48, 3 50 C 6 52, 10 56, 11 66 C 12 82, 9 96, 20 97" /></svg>
+                <span class="mano" data-m="6">Esto va primero</span>
+              </span>
+              <p class="gac-p">Será este sábado a las 10 en Godoy Cruz, con entrada libre y gratuita. La nutricionista Vera Ramírez va a mostrar cómo armar viandas escolares con lo que hay en casa.</p>
+            </div>
+            <span class="gac-rengl" aria-hidden="true"></span>
+
+            <!-- el lápiz rojo: la punta está en el origen -->
+            <span class="lapiz" id="gacLapiz" aria-hidden="true">
+              <svg viewBox="0 0 170 34"><path class="lapiz-mina" d="M0 17 L13 12.2 L13 21.8 Z"/><path class="lapiz-madera" d="M13 12.2 L38 4 L38 30 L13 21.8 Z"/><path class="lapiz-cuerpo" d="M38 4 H160 V30 H38 Z"/><path class="lapiz-luz" d="M38 4 H160 V11 H38 Z"/><path class="lapiz-sombra" d="M38 23 H160 V30 H38 Z"/><path class="lapiz-fin" d="M160 4 H166 Q169 17 166 30 H160 Z"/><circle class="lapiz-mina" cx="166.5" cy="17" r="3"/></svg>
+            </span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- marquesina: los servicios, en loop -->
+  <div class="svc-marquee-clip" aria-hidden="true">
+  <div class="svc-marquee">
+    <div class="svc-marquee-track" id="svcMarquee">
+      <div class="svc-marquee-row">
+        <span>Gacetillas</span><i>✦</i><span>Distribución a medios</span><i>✦</i><span>Cobertura de eventos</span><i>✦</i><span>Clipping</span><i>✦</i><span>Notas y columnas</span><i>✦</i><span>Ghostwriting</span><i>✦</i><span>Newsletter</span><i>✦</i>
+      </div>
+      <div class="svc-marquee-row">
+        <span>Gacetillas</span><i>✦</i><span>Distribución a medios</span><i>✦</i><span>Cobertura de eventos</span><i>✦</i><span>Clipping</span><i>✦</i><span>Notas y columnas</span><i>✦</i><span>Ghostwriting</span><i>✦</i><span>Newsletter</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ===================================================================
+       02 · RECORRIDO · el viaje de una gacetilla, en cuatro paradas
+       En escritorio las figuras pasan a un escenario fijo a la derecha;
+       en celular, sin JS o con movimiento reducido quedan en su paso.
+       =================================================================== -->
+  <section class="block block--deep s-rc" id="recorrido" aria-labelledby="rcT">
+    <div class="wrap">
+      <div class="head">
+        <span class="head-k tag"><i></i> El recorrido</span>
+        <h2 class="head-t display" id="rcT" data-chars>El viaje de<br />una gacetilla</h2>
+        <p class="head-s lede">Del borrador a la pantalla, el papel y la radio. Así trabajo cada anuncio, de punta a punta.</p>
+      </div>
+
+      <div class="rc" id="rc">
+        <div class="rc-col">
+          <span class="rc-hilo" aria-hidden="true"><i id="rcHilo"></i></span>
+          <span class="rc-lapiz" id="rcLapiz" aria-hidden="true">
+            <svg viewBox="0 0 170 34"><path class="lapiz-mina" d="M0 17 L13 12.2 L13 21.8 Z"/><path class="lapiz-madera" d="M13 12.2 L38 4 L38 30 L13 21.8 Z"/><path class="lapiz-cuerpo" d="M38 4 H160 V30 H38 Z"/><path class="lapiz-luz" d="M38 4 H160 V11 H38 Z"/><path class="lapiz-sombra" d="M38 23 H160 V30 H38 Z"/><path class="lapiz-fin" d="M160 4 H166 Q169 17 166 30 H160 Z"/><circle class="lapiz-mina" cx="166.5" cy="17" r="3"/></svg>
+          </span>
+
+          <ol class="rc-pasos" id="rcPasos">
+            <!-- 01 · redacción -->
+            <li class="rc-paso" data-paso="0">
+              <span class="rc-n" aria-hidden="true">01</span>
+              <div class="rc-txt">
+                <h3>Escribo</h3>
+                <p>Te entrevisto, busco la noticia y la escribo como la escribiría un periodista: lo importante arriba, datos que se pueden chequear y cero autoelogio.</p>
+              </div>
+              <figure class="rc-fig f1" aria-hidden="true">
+                <div class="f1-hoja">
+                  <span class="f1-h"><span>Gacetilla de prensa</span><span>Para difusión inmediata</span></span>
+                  <span class="f1-fila"><em class="f1-et">volanta</em><span class="f1-vol">Godoy Cruz</span></span>
+                  <span class="f1-fila"><em class="f1-et">título</em><b class="f1-t">Una nutricionista da una charla gratuita sobre viandas escolares</b></span>
+                  <span class="f1-fila"><em class="f1-et">bajada</em><span class="f1-baj">Será el sábado a las 10, con entrada libre. Va a mostrar cómo armar la vianda con lo que hay en casa.</span></span>
+                  <span class="f1-fila"><em class="f1-et">primer párrafo</em><span class="f1-lead"><u data-q="quién">La nutricionista Vera Ramírez</u> <u data-q="qué">da una charla gratuita sobre viandas escolares</u> <u data-q="cuándo">este sábado a las 10</u> <u data-q="dónde">en Godoy Cruz</u>.</span></span>
+                  <span class="f1-rengl"></span>
+                  <span class="f1-pie">Contacto de prensa · Vera Nutrición</span>
+                </div>
+              </figure>
+            </li>
+
+            <!-- 02 · envío -->
+            <li class="rc-paso" data-paso="1">
+              <span class="rc-n" aria-hidden="true">02</span>
+              <div class="rc-txt">
+                <h3>Mando</h3>
+                <p>Armo una lista para cada noticia con los periodistas que cubren ese tema. Una gacetilla sobre alimentación no va a la sección de deportes. Después hago el seguimiento, uno por uno.</p>
+              </div>
+              <figure class="rc-fig f2" aria-hidden="true">
+                <div class="f2-origen"><span class="f2-hoja"></span><span class="f2-hoja"></span><span class="f2-hoja"><b>Charla gratuita sobre viandas escolares</b></span></div>
+                <div class="f2-mesa">
+                  <span class="f2-esc is-si">Diario<b>Sociedad</b><i class="f2-sobre"></i></span>
+                  <span class="f2-esc is-no">Diario<b>Deportes</b></span>
+                  <span class="f2-esc is-si">Radio<b>Mañana</b><i class="f2-sobre"></i></span>
+                  <span class="f2-esc is-no">Portal<b>Espectáculos</b></span>
+                  <span class="f2-esc is-no">Agencia<b>Política</b></span>
+                  <span class="f2-esc is-si">Portal<b>Salud</b><i class="f2-sobre"></i></span>
+                  <span class="f2-esc is-no">Diario<b>Economía</b></span>
+                  <span class="f2-esc is-si">TV<b>Noticiero</b><i class="f2-sobre"></i></span>
+                  <span class="f2-esc is-si">Portal<b>Educación</b><i class="f2-sobre"></i></span>
+                  <span class="f2-esc is-no">Radio<b>Deportes</b></span>
+                  <span class="f2-esc is-si">Newsletter<b>Crianza</b><i class="f2-sobre"></i></span>
+                  <span class="f2-esc is-no">Diario<b>Policiales</b></span>
+                </div>
+                <span class="f2-cuenta">6 de 12: los que cubren el tema</span>
+              </figure>
+            </li>
+
+            <!-- 03 · publicación -->
+            <li class="rc-paso" data-paso="2">
+              <span class="rc-n" aria-hidden="true">03</span>
+              <div class="rc-txt">
+                <h3>Sale</h3>
+                <p>Cada medio la usa a su manera: el portal la sube, el diario la achica, la radio la lee al aire. La escribo para que les sirva a todos.</p>
+              </div>
+              <figure class="rc-fig f3" aria-hidden="true">
+                <div class="f3-web">
+                  <span class="f3-barra"><i></i><i></i><i></i><span>portal · salud</span></span>
+                  <span class="f3-web-in">
+                    <span class="f3-sec">Salud</span>
+                    <b class="f3-web-t">Charla gratuita sobre viandas escolares en Godoy Cruz</b>
+                    <span class="f3-foto"></span>
+                    <span class="f3-rengl"></span>
+                  </span>
+                </div>
+                <div class="f3-papel">
+                  <span class="f3-sec">Godoy Cruz</span>
+                  <b class="f3-papel-t">Cómo armar la vianda con lo que hay en casa</b>
+                  <span class="f3-rengl"></span>
+                  <span class="f3-pag">Sociedad · 14</span>
+                </div>
+                <div class="f3-radio">
+                  <span class="f3-radio-h"><span>Radio · Mañana</span><span>8.40 h</span></span>
+                  <span class="f3-loc"><b>LOC:</b> Este sábado a las 10, en Godoy Cruz, la nutricionista Vera Ramírez da una charla gratuita sobre viandas escolares. La entrada es libre.</span>
+                  <span class="f3-onda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <span class="f3-et f3-et--web">Portal</span>
+                <span class="f3-et f3-et--papel">Papel</span>
+                <span class="f3-et f3-et--radio">Radio</span>
+              </figure>
+            </li>
+
+            <!-- 04 · clipping -->
+            <li class="rc-paso" data-paso="3">
+              <span class="rc-n" aria-hidden="true">04</span>
+              <div class="rc-txt">
+                <h3>Junto lo que salió</h3>
+                <p>Busco cada publicación y te la entrego ordenada: medio, fecha, formato y enlace. Así ves qué se publicó y dónde.</p>
+              </div>
+              <figure class="rc-fig f4" aria-hidden="true">
+                <div class="f4-cuaderno">
+                  <span class="f4-rec f4-rec--1"><b>Charla gratuita sobre viandas escolares</b><span class="f4-foto"></span><span class="f4-rengl"></span></span>
+                  <span class="f4-rec f4-rec--2"><b>Cómo armar la vianda con lo que hay en casa</b><span class="f4-rengl"></span></span>
+                  <svg class="f4-tijera" viewBox="0 0 64 40"><circle cx="10" cy="9" r="7.5"/><circle cx="10" cy="31" r="7.5"/><path d="M16 13 L62 30"/><path d="M16 27 L62 10"/></svg>
+                </div>
+                <div class="f4-planilla">
+                  <span class="f4-fila f4-fila--h"><span>Medio</span><span>Fecha</span><span>Tipo</span><span>Enlace</span></span>
+                  <span class="f4-fila"><span>Diario · Sociedad</span><span>Sáb.</span><span>Papel</span><span>pág. 14</span></span>
+                  <span class="f4-fila"><span>Portal · Salud</span><span>Vie.</span><span>Web</span><span class="f4-link">ver ↗</span></span>
+                  <span class="f4-fila"><span>Radio · Mañana</span><span>Vie.</span><span>Radio</span><span class="f4-link">audio ↗</span></span>
+                  <span class="f4-fila"><span>Newsletter · Crianza</span><span>Jue.</span><span>Mail</span><span class="f4-link">ver ↗</span></span>
+                </div>
+              </figure>
+            </li>
+          </ol>
+        </div>
+
+        <!-- escenario fijo de escritorio: JS le pasa las figuras -->
+        <div class="rc-escena" id="rcEscena" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       03 · SERVICIOS · la portada de un diario, con cuatro notas
+       =================================================================== -->
+  <section class="s-por" id="servicios" aria-labelledby="porT">
+    <div class="wrap">
+      <header class="por-cab">
+        <span class="tag">Mendoza</span>
+        <h2 class="por-t display" id="porT">Servicios de prensa</h2>
+        <span class="tag">Edición a medida</span>
+      </header>
+      <p class="por-sub">Para pymes y marcas locales, instituciones y profesionales. Cada nota es un servicio: sumá al pedido lo que te sirva.</p>
+      <p class="por-pista tag m-only" aria-hidden="true">Deslizá para pasar de página <i>→</i></p>
+
+      <div class="por" id="por">
+
+        <!-- 01 · la nota de tapa -->
+        <article class="nota nota--tapa" aria-labelledby="n1T">
+          <span class="nota-sec">Gacetillas y distribución</span>
+          <p class="nota-vol"><span>Tenés algo que anunciar</span></p>
+          <h3 class="nota-t" id="n1T">Tu noticia, escrita como la necesita un periodista</h3>
+          <p class="nota-baj nota-baj--cols">Escribo la gacetilla con lo que un periodista busca primero: qué pasó, a quién le importa y por qué ahora. Armo la lista de medios para tu tema, la mando y hago el seguimiento.</p>
+          <ul class="nota-ls">
+            <li>Redacción periodística</li>
+            <li>Lista de medios para tu tema</li>
+            <li>Envío y seguimiento</li>
+            <li>Material para la prensa: fotos, datos y voceros</li>
+          </ul>
+          <button class="sumar" type="button" data-sumar="p1" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+          <span class="nota-pag" aria-hidden="true">Pág. 1/4</span>
+        </article>
+
+        <!-- 02 · cobertura, con la foto -->
+        <article class="nota nota--foto" aria-labelledby="n2T">
+          <figure class="nota-foto">
+            <img src="media/prensa/reja-trama.webp" width="1100" height="898" loading="lazy"
+                 alt="León XIV de lejos, detrás de una reja y de la rama de un árbol, impreso en trama de puntos." />
+            <figcaption>Visita de León&nbsp;XIV, 9 de noviembre de 2026. Así lo vi primero: de lejos, atrás de una reja. <span>Imagen: Nicolás Debé.</span></figcaption>
+          </figure>
+          <span class="nota-sec">Cobertura y clipping</span>
+          <p class="nota-vol"><span>Tenés un evento y querés que se note después</span></p>
+          <h3 class="nota-t" id="n2T">Voy, lo cuento y junto lo publicado</h3>
+          <p class="nota-baj">Cubro tu evento en el lugar y mando la crónica con fotos el mismo día, cuando a los medios todavía les sirve. Después relevo todo lo que salió y te lo entrego en un informe.</p>
+          <ul class="nota-ls">
+            <li>Cobertura en el lugar</li>
+            <li>Crónica y fotos en el día</li>
+            <li>Relevamiento de lo publicado</li>
+            <li>Informe de clipping</li>
+          </ul>
+          <button class="sumar" type="button" data-sumar="p2" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+          <span class="nota-pag" aria-hidden="true">Pág. 2/4</span>
+        </article>
+
+        <!-- 03 · la columna, con la firma que cambia -->
+        <article class="nota nota--col" aria-labelledby="n3T">
+          <span class="nota-sec">Notas y ghostwriting</span>
+          <p class="nota-vol"><span>Querés que te lean como referente</span></p>
+          <h3 class="nota-t" id="n3T">Tus ideas, con tu firma</h3>
+          <p class="nota-baj">Te entrevisto, ordeno lo que sabés y lo escribo como columna, nota de análisis, artículo o discurso, con tu manera de hablar. No sale nada que no hayas aprobado.</p>
+
+          <div class="col" id="col">
+            <span class="col-k tag">Opinión · Ejemplo</span>
+            <b class="col-t">La vianda de marzo y la de abril</b>
+            <p class="col-firma" aria-live="polite">Por <span class="col-quien"><span class="col-yo">Nicolás Debé</span><span class="col-ella">Vera Ramírez, nutricionista</span></span></p>
+            <p class="col-txt">En marzo arrancamos con viandas de revista. En abril ya estamos comprando en el kiosco. Lo que dura es más simple: tres cosas que tus hijos ya comen, cortadas distinto y en un táper que puedan abrir solos.</p>
+            <div class="col-acc">
+              <button class="col-btn" type="button" id="firmaBtn" aria-pressed="false">Cambiar la firma</button>
+              <span class="col-mano" aria-hidden="true">Escribo yo, firmás vos.</span>
+            </div>
+          </div>
+
+          <ul class="nota-ls">
+            <li>Columnas de opinión</li>
+            <li>Notas de análisis</li>
+            <li>Artículos para blog</li>
+            <li>Discursos</li>
+          </ul>
+          <button class="sumar" type="button" data-sumar="p3" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+          <span class="nota-pag" aria-hidden="true">Pág. 3/4</span>
+        </article>
+
+        <!-- 04 · el recuadro del newsletter -->
+        <article class="nota nota--rec" aria-labelledby="n4T">
+          <div class="rec-in">
+            <div class="rec-txt">
+              <span class="nota-sec">Newsletter</span>
+              <p class="nota-vol"><span>Querés hablarle directo a tu gente, sin algoritmo</span></p>
+              <h3 class="nota-t" id="n4T">Un correo que tu gente espera</h3>
+              <p class="nota-baj">Defino con vos la línea editorial, escribo y diseño cada envío y lo mando con la frecuencia que elijamos. Después miro qué se abre y qué se lee para mejorar el siguiente.</p>
+              <ul class="nota-ls">
+                <li>Línea editorial</li>
+                <li>Redacción y diseño</li>
+                <li>Envío periódico</li>
+                <li>Lectura de aperturas</li>
+              </ul>
+              <button class="sumar" type="button" data-sumar="p4" aria-pressed="false"><span class="sumar-a">Sumar al pedido</span><span class="sumar-b" aria-hidden="true">En tu pedido</span></button>
+            </div>
+
+            <div class="buzon" aria-hidden="true">
+              <span class="buzon-h"><b>Recibidos</b><span>Ejemplo</span></span>
+              <span class="buzon-m is-nuevo"><i class="buzon-av">VN</i><span class="buzon-de"><b>Vera Nutrición</b><span>Hoy</span></span><b class="buzon-as">Viandas, semana 3: lo que sí comen</b><span class="buzon-pre">Tres ideas que no necesitan horno y entran en cualquier táper…</span></span>
+              <span class="buzon-m"><i class="buzon-av">VN</i><span class="buzon-de"><b>Vera Nutrición</b><span>Hace 1 semana</span></span><b class="buzon-as">La lista del súper para la vuelta a clases</b><span class="buzon-pre">Lo que conviene tener en la alacena antes de marzo…</span></span>
+              <span class="buzon-m"><i class="buzon-av">VN</i><span class="buzon-de"><b>Vera Nutrición</b><span>Hace 2 semanas</span></span><b class="buzon-as">Qué llevar a una excursión</b><span class="buzon-pre">Agua, algo dulce y algo salado: la regla de tres…</span></span>
+            </div>
+          </div>
+          <span class="nota-pag" aria-hidden="true">Pág. 4/4</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       04 · PRUEBAS · lo que ya salió
+       =================================================================== -->
+  <section class="block block--ink s-pru" id="pruebas" aria-labelledby="pruT">
+    <div class="wrap">
+      <div class="head">
+        <span class="head-k tag"><i></i> Pruebas</span>
+        <h2 class="head-t display" id="pruT" data-chars>Lo que salió</h2>
+        <p class="head-s lede">Una nota con mi firma, gacetillas que publicaron los medios y una cobertura contada desde adentro.</p>
+      </div>
+
+      <div class="pru">
+        <figure class="rec rec--uca">
+          <span class="cinta" aria-hidden="true"></span>
+          <a class="rec-img" href="https://uca.edu.ar/es/noticias/el-papa-que-le-hablo-a-la-tierra-francisco-y-la-revolucion-de-laudato-si" target="_blank" rel="noopener" data-cur="Leer">
+            <img src="media/nota-uca.jpg" width="800" height="548" loading="lazy"
+                 alt="Captura de la nota en el portal de la UCA, firmada por Nicolás Santiago Debé Saa." />
+          </a>
+          <figcaption>
+            <span class="tag">Nota firmada · Instituto Papa Francisco, UCA</span>
+            <b>El Papa que le habló a la Tierra: Francisco y la revolución de Laudato si'</b>
+            <a href="https://uca.edu.ar/es/noticias/el-papa-que-le-hablo-a-la-tierra-francisco-y-la-revolucion-de-laudato-si" target="_blank" rel="noopener">Leer la nota ↗</a>
+          </figcaption>
+        </figure>
+
+        <div class="rec rec--medios">
+          <span class="cinta" aria-hidden="true"></span>
+          <span class="tag">Medios que publicaron gacetillas en las que trabajé</span>
+          <ul class="rec-medios">
+            <li>Los Andes</li>
+            <li>MDZ</li>
+            <li>Sitio Andino</li>
+          </ul>
+          <a href="https://drive.google.com/drive/folders/1wRJ2ELwKr9eQWqEn6pAEYirwoh2uC7Sg" target="_blank" rel="noopener">Ver el portfolio de gacetillas ↗</a>
+        </div>
+
+        <div class="rec rec--cob">
+          <span class="cinta" aria-hidden="true"></span>
+          <span class="tag">Cobertura · noviembre de 2026</span>
+          <b>Cronista voluntario en la visita de León&nbsp;XIV</b>
+          <p>Entré como voluntario acreditado y la conté desde adentro: una serie diaria de cinco piezas, publicada mientras pasaba.</p>
+          <a href="index.html#cobertura">Ver el caso completo →</a>
+        </div>
+
+        <div class="rec rec--staff">
+          <b class="staff-t">Staff</b>
+          <dl class="staff">
+            <div><dt>Redacción</dt><dd>Nicolás Debé</dd></div>
+            <div><dt>Corrección</dt><dd>Nicolás Debé</dd></div>
+            <div><dt>Envíos y seguimiento</dt><dd>Nicolás Debé</dd></div>
+            <div><dt>Clipping</dt><dd>Nicolás Debé</dd></div>
+          </dl>
+          <p class="staff-nota">Un solo redactor de punta a punta: hablás siempre con la misma persona.</p>
+          <p class="staff-form">Asistente en Medios Digitales (UCA, 2026) · OPI 2.0 con Franco Pisso (2026) · Licenciatura en Comunicación Digital e Interactiva (UCA, en curso)</p>
+          <a href="index.html">Ver el CV completo →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       05 · PEDIDO A MEDIDA · sin planes ni precios de lista
+       Con JS se arma con situaciones por área y se imprime en un ticket.
+       Sin JS queda un formulario simple que abre WhatsApp.
+       =================================================================== -->
+  <section class="block s-ped" id="pedido" aria-labelledby="pedT">
+    <div class="wrap">
+      <div class="head">
+        <span class="head-k tag"><i></i> Pedido a medida</span>
+        <h2 class="head-t display" id="pedT" data-chars>Armá tu<br />pedido</h2>
+        <p class="head-s lede">Sin planes cerrados ni precios de lista. <span class="con-armado">Marcá lo que te pasa, se imprime en el ticket y me lo mandás.</span><span class="sin-armado">Contame qué necesitás y me llega por WhatsApp.</span> Con eso te armo una propuesta a medida.</p>
+      </div>
+
+      <div class="ped" id="ped">
+        <form class="ped-form" id="pedForm" action="https://wa.me/542613464301" method="get" target="_blank">
+          <div id="pedArmado" hidden></div>
+          <fieldset class="ped-paso">
+            <legend class="ped-q"><b class="ped-num" aria-hidden="true"><span class="con-armado">04</span><span class="sin-armado">01</span></b> <span class="con-armado">Para terminar</span><span class="sin-armado">Contame qué necesitás</span> <small class="con-armado">Todo es opcional.</small></legend>
+            <div class="ped-campos">
+              <label class="ped-campo con-armado"><span class="tag">Tu nombre</span><input type="text" id="pedNombre" autocomplete="name" maxlength="60" /></label>
+              <label class="ped-campo con-armado"><span class="tag">Web o cuenta para mirar</span><input type="text" id="pedLink" inputmode="url" autocomplete="url" maxlength="200" placeholder="@tucuenta o tuweb.com" /></label>
+              <label class="ped-campo ped-campo--ancho"><span class="tag"><span class="con-armado">Algo más que quieras contarme</span><span class="sin-armado">Tu mensaje</span></span><textarea id="pedNota" name="text" rows="4" maxlength="600" placeholder="Qué hace tu marca y qué necesitás"></textarea></label>
+            </div>
+          </fieldset>
+          <button class="btn btn--main ped-enviar" type="submit"><span>Mandar por WhatsApp
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg>
+          </span></button>
+        </form>
+
+        <aside class="ped-tk" id="pedTk" aria-label="Tu pedido"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       06 · PREGUNTAS · correo de lectores
+       =================================================================== -->
+  <section class="block block--paper s-faq" id="preguntas" aria-labelledby="faqT">
+    <div class="wrap faq-grid">
+      <div class="head">
+        <span class="head-k tag"><i></i> Correo de lectores</span>
+        <h2 class="head-t display" id="faqT" data-chars>Antes de<br />escribirme</h2>
+      </div>
+
+      <div class="faq" id="faq">
+        <details>
+          <summary>¿Me asegurás que salga publicado?</summary>
+          <div class="faq-a"><p>No, y desconfiá de quien te lo asegure: cada medio decide qué publica. Lo que hago es escribir tu anuncio como noticia, mandarlo a los periodistas que cubren tu tema y hacer el seguimiento. Si lo que querés contar no es noticia, te lo digo antes de mandarlo.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué diferencia hay entre una gacetilla y un aviso?</summary>
+          <div class="faq-a"><p>El aviso lo pagás y sale como vos quieras. La gacetilla no se paga: es información que un periodista decide usar, o no, y publica con sus palabras. Por eso tiene que estar escrita como noticia.</p></div>
+        </details>
+        <details>
+          <summary>¿Escribís con mi nombre?</summary>
+          <div class="faq-a"><p>Sí, es lo que se llama ghostwriting. Primero te entrevisto para entender cómo pensás y cómo hablás; después escribo, y vos aprobás cada texto antes de que salga. La firma es tuya.</p></div>
+        </details>
+        <details>
+          <summary>¿A qué medios mandás?</summary>
+          <div class="faq-a"><p>Armo la lista para cada noticia, según el tema y el alcance que buscás: diarios, portales, radios, canales y newsletters. No mando lo mismo a todos.</p></div>
+        </details>
+        <details>
+          <summary>¿Por qué no hay precios?</summary>
+          <div class="faq-a"><p>Porque no vendo paquetes cerrados: cada propuesta se arma con vos, según lo que necesites. <a href="#pedido">Armá tu pedido</a>, mandámelo y te respondo con una propuesta y un presupuesto a medida.</p></div>
+        </details>
+        <details>
+          <summary>¿Trabajás sólo en Mendoza?</summary>
+          <div class="faq-a"><p>Las coberturas en persona las hago en Mendoza. Las gacetillas, las notas y el newsletter se pueden trabajar a distancia.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===================================================================
+       07 · CIERRE
+       =================================================================== -->
+  <footer class="block block--ink s-end" id="contacto">
+    <div class="wrap s-end-grid">
+      <div class="s-end-copy">
+        <h2 class="s-end-t display" id="endT"><span class="w">Hablemos</span><em>.</em></h2>
+        <p class="lede">Contame qué querés anunciar o qué necesitás escribir. Te respondo por WhatsApp.</p>
+        <div class="avail tag"><i></i> Tomando trabajos nuevos</div>
+        <div class="hero-cta">
+          <a class="btn btn--main" id="ctaEnd" href="https://wa.me/542613464301?text=Hola%20Nicol%C3%A1s%2C%20quiero%20un%20presupuesto%20para%20prensa" target="_blank" rel="noopener" data-cur="WhatsApp">
+            <span>Escribime por WhatsApp
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg>
+            </span>
+          </a>
+          <a class="btn btn--ghost" href="mailto:nicodebe05@gmail.com"><span>Mandame un mail</span></a>
+        </div>
+      </div>
+      <div class="s-end-fig" aria-hidden="true">
+        <span class="stage-disc"></span>
+        <img src="media/nicolas-recorte.webp" alt="" width="820" height="1226" loading="lazy" />
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="foot tag">
+        <span>© 2026 · Nicolás Debé</span>
+        <a href="index.html">Ver el CV completo →</a>
+        <span>@nicolasdebe_</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- barra de acción fija, sólo celular -->
+  <div class="m-bar m-only" id="mbar">
+    <div class="m-bar-txt">
+      <b id="mbarT">Armá tu pedido</b>
+      <span class="tag" id="mbarS">Sin planes: a medida</span>
+    </div>
+    <a class="btn btn--main" id="mbarBtn" href="#pedido"><span>Armar</span></a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js" defer></script>
+  <script src="assets/js/areas.js?v=5" defer></script>
+  <script src="assets/js/prensa.js?v=1" defer></script>
+</body>
+</html>
