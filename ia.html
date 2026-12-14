@@ -54,6 +54,8 @@
         if (!papel || location.hash || (tipo !== 'push' && tipo !== 'replace')) return;
         var destino = document.querySelector('[data-papel-destino]');
         if (!destino) return;
+        // en celular el cuaderno queda debajo de la primera pantalla: el papel llega a la cabecera, como en las otras áreas
+        if (destino.getBoundingClientRect().top > window.innerHeight * 0.5) destino = document.getElementById('top') || destino;
         destino.style.viewTransitionName = 'papel';
         e.viewTransition.finished.finally(function () { destino.style.viewTransitionName = ''; });
       });
