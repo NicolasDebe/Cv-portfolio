@@ -349,6 +349,9 @@
   .mesa-mano::-webkit-scrollbar { display: none; }
   .ranura { display: block; flex: 0 0 var(--cw); scroll-snap-align: center; scroll-snap-stop: always; }
   .ranura > .pp { transform-origin: 50% 155%; will-change: transform; }
+  /* el abanico se dibuja cuadro a cuadro con el scroll: nada de demoras heredadas de la mesa
+     (el z-index esperaba medio segundo y la carta nueva tardaba en pasar al frente) */
+  .ranura > .pp { transition: box-shadow .3s, filter .3s; }
   .pp--redes  { aspect-ratio: .75; }
   .pp--prensa { aspect-ratio: .76; }
   .pp--web    { aspect-ratio: .8; }
