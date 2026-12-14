@@ -95,7 +95,7 @@
 .pp--titulo .pp-in::after { opacity: .55; }
 .tit-k { margin: 0; color: var(--wood-deep); font-size: max(.6rem, 2.5cqi); }
 .tit-k span { color: var(--wood); }
-.tit-t { margin: 3.6cqi 0 0; line-height: .9; }
+.tit-t { margin: 3.6cqi 0 0; line-height: .97; }
 .tit-s { display: block; margin-bottom: 5cqi; font-size: 8.4cqi; letter-spacing: .03em; color: transparent; -webkit-text-stroke: 1.5px var(--forest); }
 .tit-m { display: block; font-size: 21cqi; }
 .tit-m + .tit-m { color: var(--wood); }

@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; }
   font-family: Anton, Impact, "Arial Narrow", sans-serif;
   font-weight: 400;
   text-transform: uppercase;
-  line-height: .88;
+  line-height: .94;
   letter-spacing: .005em;
 }
 .black { font-family: "Archivo Black", Archivo, sans-serif; letter-spacing: -.015em; }
@@ -456,8 +456,10 @@ button { font: inherit; color: inherit; }
   overflow: hidden; isolation: isolate;
 }
 .m-hero-top { position: relative; z-index: 2; }
-.m-hero-title { margin: 0; font-size: clamp(3rem, 15.5vw, 4.8rem); }
+.m-hero-title { margin: 0; font-size: clamp(3rem, 15.5vw, 4.8rem); line-height: .95; }
 .m-hero-title em { font-style: normal; color: var(--wood-bright); }
+/* la coma de «Voy,» no baja sobre la línea de abajo */
+.m-hero-title .coma { display: inline-block; translate: 0 -.1em; }
 .m-hero-lede { margin: 1rem 0 0; opacity: .9; font-size: 1.02rem; max-width: 32ch; }
 .m-hero-top .btn { margin-top: 1.3rem; }
 .m-hero-fig { position: relative; align-self: end; min-height: 52svh; margin-top: 1rem; }

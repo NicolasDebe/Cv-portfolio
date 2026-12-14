@@ -59,7 +59,7 @@
 }
 .hj-copy { container-type: inline-size; }
 .hj-vol { margin: 0; color: var(--on-mesa-soft); }
-.hj-t { margin: 1rem 0 0; font-size: 21cqi; line-height: .9; color: var(--cream); }
+.hj-t { margin: 1rem 0 0; font-size: 21cqi; line-height: .97; color: var(--cream); }
 .hj-t .ln { display: block; white-space: nowrap; }
 /* «lápiz» lleva tilde: la línea se separa para que no se meta en la de arriba */
 .hj-t .ln--lapiz {

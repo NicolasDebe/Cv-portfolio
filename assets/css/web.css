@@ -217,7 +217,7 @@
 .pl-grid { flex: 1; display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
 .pl-copy { container-type: inline-size; padding: clamp(1.6rem, 5vh, 3rem) 0 clamp(2rem, 6vh, 3.6rem); }
 .pl-vol { margin: 0 0 1rem; color: var(--cian-t); }
-.pl-t { margin: 0; font-size: 24cqi; line-height: .86; }
+.pl-t { margin: 0; font-size: 24cqi; line-height: .97; }
 .pl-t .ln { display: block; white-space: nowrap; }
 .pl-baj { margin: clamp(1.1rem, 2.6vh, 1.6rem) 0 0; max-width: 36ch; font-size: clamp(1.05rem, 1.25vw, 1.25rem); line-height: 1.5; }
 .s-plano .hero-cta { margin-top: clamp(1.4rem, 3.4vh, 2rem); }
