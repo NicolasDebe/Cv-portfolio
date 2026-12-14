@@ -23,8 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/style.css?v=12" />
-  <link rel="stylesheet" href="assets/css/areas.css?v=3" />
-  <link rel="stylesheet" href="assets/css/ia.css?v=4" />
+  <link rel="stylesheet" href="assets/css/areas.css?v=4" />
+  <link rel="stylesheet" href="assets/css/ia.css?v=5" />
   <!-- no se pinta hasta tener la hoja: la transición entre páginas la necesita -->
   <link rel="expect" href="#top" blocking="render" />
 
@@ -252,6 +252,7 @@
         </div>
 
         <div class="cp-hoja">
+          <p class="cp-desliza" aria-hidden="true">Deslizá la hoja <svg viewBox="0 0 34 12"><path d="M6 1.5 1.5 6 6 10.5M1.5 6h31M28 1.5 32.5 6 28 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
           <span class="cp-ag" aria-hidden="true"><i></i><i></i><i></i></span>
 
           <article class="cp-pan" id="cp-pensar" role="tabpanel" aria-labelledby="cpt-pensar" style="--sep: var(--sep-1)">
@@ -340,7 +341,7 @@
                 <li class="du-c" id="duC1">
                   <span class="du-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
                   <div class="du-ct"><b>Reunión movida</b><span>El proveedor pasó la reunión al martes a las 10, y a esa hora ya tenés la charla en la escuela.</span></div>
-                  <div class="du-acc" id="duAcc"><button class="du-b du-b--si" type="button" id="duVer" aria-expanded="false" aria-controls="duBorr">Ver borrador</button></div>
+                  <div class="du-acc" id="duAcc"><button class="du-b du-b--si" type="button" id="duVer" aria-expanded="false" aria-controls="duBorr" data-probar="tocá" data-probar-lado="derecha">Ver borrador</button></div>
                   <div class="du-borr" id="duBorr" hidden>
                     <p class="du-bt">«Hola, gracias por avisar. El martes a las 10 tengo una charla. ¿Podemos hacerla a las 12?»</p>
                     <div class="du-acc"><button class="du-b du-b--si" type="button" id="duOk">Aprobar y enviar</button><button class="du-b" type="button" id="duNo">Ahora no</button></div>
@@ -506,7 +507,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js" defer></script>
-  <script src="assets/js/areas.js?v=5" defer></script>
-  <script src="assets/js/ia.js?v=2" defer></script>
+  <script src="assets/js/areas.js?v=6" defer></script>
+  <script src="assets/js/ia.js?v=3" defer></script>
 </body>
 </html>

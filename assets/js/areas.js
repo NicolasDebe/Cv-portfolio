@@ -1146,6 +1146,53 @@
     if (e.viewTransition && tlIntro && tlIntro.progress() < 1) tlIntro.progress(1);
   });
 
+  /* ===================================================================== *
+   *  BOTONES PARA PROBAR: los que muestran algo, no los que suman al pedido.
+   *  Mientras nadie los toca, laten y llevan una nota a mano; con el primer
+   *  toque se calman (y en esta visita no vuelven a insistir).
+   *  En el HTML: data-probar="texto de la nota" (vacío: sólo el latido) y
+   *  data-probar-lado="derecha" para ubicar la nota.
+   * ===================================================================== */
+  (function probar() {
+    const bts = $$('[data-probar]');
+    if (!bts.length) return;
+    let hechos = {};
+    try { hechos = JSON.parse(sessionStorage.getItem('svc-probados') || '{}'); } catch (e) { /* sin sessionStorage */ }
+    const flecha = '<svg viewBox="0 0 40 28" aria-hidden="true"><path d="M37 6 C 27 4, 15 8, 6 19" /><path d="M4 11 L 5.5 20.5 L 14.5 18.5" /></svg>';
+    const vigilar = [];
+    bts.forEach((b) => {
+      const clave = b.id || b.className;
+      if (hechos[clave]) { b.classList.add('is-probado'); return; }
+      const ping = document.createElement('i');
+      ping.className = 'probar-ping';
+      ping.setAttribute('aria-hidden', 'true');
+      b.append(ping);
+      const txt = b.getAttribute('data-probar');
+      if (txt) {
+        const nota = document.createElement('i');
+        nota.className = 'probar-nota';
+        nota.setAttribute('aria-hidden', 'true');
+        nota.innerHTML = flecha + '<b>' + txt + '</b>';
+        b.append(nota);
+      }
+      b.addEventListener('click', () => {
+        hechos[clave] = 1;
+        try { sessionStorage.setItem('svc-probados', JSON.stringify(hechos)); } catch (e) { /* sin sessionStorage */ }
+        b.classList.remove('is-invita');
+        b.classList.add('is-probado');
+      }, { once: true });
+      vigilar.push(b);
+    });
+    if (!('IntersectionObserver' in window)) { vigilar.forEach((b) => b.classList.add('is-invita')); return; }
+    // late sólo cuando está a la vista
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const b = e.target;
+      if (b.classList.contains('is-probado')) { io.unobserve(b); return; }
+      b.classList.toggle('is-invita', e.isIntersecting);
+    }), { threshold: 0.5 });
+    vigilar.forEach((b) => io.observe(b));
+  })();
+
   // Los scripts con defer corren antes de DOMContentLoaded: para entonces la
   // página ya registró su entrada y sus escenas.
   function inicio() {

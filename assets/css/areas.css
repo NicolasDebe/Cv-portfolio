@@ -657,3 +657,58 @@ html:not(.js) .sumar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .sep-t, .sep-c, .ped-g-b, .ped-g-h::after, .ped-g-h .pz, .chip, .tk-ln-in, .sobre-tapa { transition: none !important; }
 }
+
+/* =========================== BOTONES PARA PROBAR ===========================
+   Lo que se toca para ver algo (rayos X, la firma, el borrador...) late y
+   lleva una nota a mano hasta el primer toque. Lo pone areas.js. */
+[data-probar]:not(.ve-btn) { position: relative; }
+[data-probar]:active { scale: .97; }
+.probar-ping {
+  position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+}
+.is-invita .probar-ping { animation: probar-ping 2.4s cubic-bezier(.2, .7, .3, 1) infinite; }
+@keyframes probar-ping {
+  0% { box-shadow: 0 0 0 0 var(--probar-anillo, rgba(196, 55, 31, .55)); }
+  62%, 100% { box-shadow: 0 0 0 15px rgba(196, 55, 31, 0); }
+}
+/* un golpecito al compás del latido, como alguien que toca la puerta */
+.is-invita[data-probar]:not(.ve-btn) { animation: probar-toque 2.4s ease-in-out infinite; }
+@keyframes probar-toque { 0%, 16%, 100% { translate: 0 0; } 5% { translate: 0 2px; } 10% { translate: 0 -2px; } }
+
+.probar-nota {
+  position: absolute; z-index: 6; display: flex; align-items: center; gap: .15rem; pointer-events: none; white-space: nowrap;
+  font: 700 1.5rem/1 var(--hand); font-style: normal; letter-spacing: 0; text-transform: none;
+  color: var(--probar-c, var(--red)); opacity: 0; transition: opacity .35s;
+}
+.probar-nota b { font-weight: 700; }
+[data-probar] .probar-nota svg {
+  flex: none; width: 2.3rem; height: 1.6rem; transform: none;
+  fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round;
+}
+/* a la derecha del botón: la flecha apunta hacia él */
+[data-probar-lado="derecha"] .probar-nota { left: calc(100% + .35rem); top: 50%; translate: 0 -62%; rotate: -5deg; }
+.is-invita .probar-nota { opacity: 1; animation: probar-nota 2.4s ease-in-out infinite; }
+@keyframes probar-nota { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+.is-probado .probar-ping, .is-probado .probar-nota { display: none; }
+
+/* tonos según dónde está cada uno */
+#rxBtn     { --probar-anillo: rgba(245, 239, 224, .75); --probar-c: var(--cream); }
+#firmaBtn  { --probar-anillo: rgba(196, 55, 31, .5); }
+#duVer     { --probar-anillo: rgba(31, 59, 46, .5); }
+.cms-guardar { --probar-anillo: rgba(31, 59, 46, .5); }
+#veBtn     { --probar-anillo: rgba(207, 224, 106, .95); }
+/* el botón de la maqueta sólo existe cuando la maqueta es «sitio» */
+.ve:not([data-estado="sitio"]) .ve-btn .probar-ping { display: none; }
+
+/* rayos X: además, un barrido de escáner que cruza el botón */
+.rx-btn.is-invita {
+  background-image: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%);
+  background-size: 260% 100%; background-repeat: no-repeat;
+  animation: probar-toque 2.4s ease-in-out infinite, rx-barrido 2.4s linear infinite;
+}
+@keyframes rx-barrido { 0% { background-position: 120% 0; } 55%, 100% { background-position: -40% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-invita .probar-ping, .is-invita[data-probar]:not(.ve-btn), .is-invita .probar-nota, .rx-btn.is-invita { animation: none; }
+  .rx-btn.is-invita { background-image: none; }
+}

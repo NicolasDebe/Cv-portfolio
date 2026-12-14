@@ -122,7 +122,9 @@
   const tabs = $$('.cp-tab');
   const pans = $$('.cp-pan');
   if (cp && tabs.length && tabs.length === pans.length) {
-    const elegir = (i, foco, animar) => {
+    let actual = 0;
+    const elegir = (i, foco, animar, dir) => {
+      actual = i;
       tabs.forEach((t, k) => {
         const on = k === i;
         t.setAttribute('aria-selected', String(on));
@@ -138,10 +140,64 @@
       }
       if (foco) tabs[i].focus();
       if (animar && hayGsap && !quieto) {
-        gsap.fromTo($$('.cp-h, .cp-it', pans[i]), { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.05, duration: 0.45, ease: 'power2.out', overwrite: true });
+        // si vino de deslizar, entra desde el costado del que viene la hoja nueva
+        const desde = dir ? { opacity: 0, x: 46 * dir, y: 0 } : { opacity: 0, x: 0, y: 12 };
+        gsap.fromTo($$('.cp-h, .cp-it', pans[i]), desde, { opacity: 1, x: 0, y: 0, stagger: 0.045, duration: 0.45, ease: 'power2.out', overwrite: true });
       }
       if (animar) refrescar();
     };
+
+    /* En el celular, la hoja se desliza con el dedo: a la izquierda, la parte
+       que sigue; a la derecha, la anterior. En las puntas se resiste un poco.
+       El scroll vertical queda como siempre (touch-action: pan-y). */
+    const hoja = $('.cp-hoja', cp);
+    if (hoja && window.PointerEvent) {
+      let id = null;
+      let x0 = 0;
+      let y0 = 0;
+      let dx = 0;
+      let modo = '';
+      hoja.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse') return;
+        id = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = 0; modo = '';
+        hoja.style.transition = 'none';
+      });
+      hoja.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== id) return;
+        const mx = e.clientX - x0;
+        const my = e.clientY - y0;
+        if (!modo && Math.hypot(mx, my) > 9) modo = Math.abs(mx) > Math.abs(my) * 1.15 ? 'h' : 'v';
+        if (modo !== 'h') return;
+        dx = mx;
+        const punta = (actual === 0 && dx > 0) || (actual === tabs.length - 1 && dx < 0);
+        if (!quieto) hoja.style.translate = `${(dx * (punta ? 0.12 : 0.38)).toFixed(1)}px 0`;
+      });
+      const soltar = (e) => {
+        if (e.pointerId !== id) return;
+        id = null;
+        hoja.style.transition = 'translate .38s cubic-bezier(.3, .7, .2, 1)';
+        hoja.style.translate = '';
+        if (modo === 'h' && Math.abs(dx) > 48) {
+          const j = actual + (dx < 0 ? 1 : -1);
+          if (j >= 0 && j < tabs.length) { elegir(j, false, true, dx < 0 ? 1 : -1); cp.classList.add('ya-deslizo'); }
+        }
+        modo = '';
+      };
+      hoja.addEventListener('pointerup', soltar);
+      hoja.addEventListener('pointercancel', soltar);
+
+      // la primera vez que se ve en el celular, la hoja se asoma hacia el costado
+      const chico = window.matchMedia('(max-width: 860px)');
+      if (!quieto && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => {
+          if (!es[0].isIntersecting || !chico.matches) return;
+          io.disconnect();
+          setTimeout(() => hoja.classList.add('is-asoma'), 650);
+        }, { rootMargin: '-38% 0px -38% 0px' });
+        io.observe(hoja);
+        hoja.addEventListener('animationend', (e) => { if (e.target === hoja) hoja.classList.remove('is-asoma'); });
+      }
+    }
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => elegir(i, false, true));
       t.addEventListener('keydown', (e) => {

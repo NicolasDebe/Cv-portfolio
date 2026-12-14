@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/style.css?v=12" />
-  <link rel="stylesheet" href="assets/css/areas.css?v=3" />
+  <link rel="stylesheet" href="assets/css/areas.css?v=4" />
   <link rel="stylesheet" href="assets/css/web.css?v=3" />
   <!-- no se pinta hasta tener el plano: la transición entre páginas la necesita -->
   <link rel="expect" href="#top" blocking="render" />
@@ -290,7 +290,7 @@
               <svg class="ve-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L5 19 L9.4 15 L12.3 21.4 L15 20.2 L12.2 14 L18 14 Z" /></svg>
 
               <!-- sitio: el botón de la captura funciona -->
-              <button class="ve-btn" type="button" id="veBtn" style="left:10.00%;top:85.08%;width:14.46%;height:6.34%" aria-expanded="false" aria-controls="veTurno">Quiero mi lugar</button>
+              <button class="ve-btn" type="button" id="veBtn" style="left:10.00%;top:85.08%;width:14.46%;height:6.34%" aria-expanded="false" aria-controls="veTurno" data-probar="">Quiero mi lugar</button>
               <div class="ve-turno" id="veTurno" role="group" aria-labelledby="veTurnoT" hidden>
                 <button class="ve-cerrar" type="button" id="veCerrar" aria-label="Cerrar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg></button>
                 <b class="ve-turno-t" id="veTurnoT">¿Qué lunes arrancás?</b>
@@ -395,7 +395,7 @@
                 <span class="cms-k tag">Panel · probalo</span>
                 <label class="cms-campo"><span>Título de la portada</span><input type="text" id="cmsTit" maxlength="48" value="Comer bien no es hacer dieta" /></label>
                 <label class="cms-campo"><span>Horario de atención</span><input type="text" id="cmsHor" maxlength="40" value="Lunes a viernes, de 9 a 18" /></label>
-                <button class="cms-guardar" type="submit">Guardar cambios</button>
+                <button class="cms-guardar" type="submit" data-probar="">Guardar cambios</button>
                 <span class="cms-ok" id="cmsOk" role="status" aria-live="polite"></span>
               </form>
             </div>
@@ -472,7 +472,7 @@
           <span class="head-k tag"><i></i> Pruebas</span>
           <h2 class="head-t display" id="rxT" data-chars>Mirala<br />por dentro</h2>
           <p class="head-s lede">Esta página la diseñé y la programé yo, sin plantillas. Encendé los rayos X: vas a ver su grilla, sus márgenes y cómo está escrita cada parte.</p>
-          <button class="btn btn--main rx-btn" type="button" id="rxBtn" aria-pressed="false" data-cur="Rayos X"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M7 5v14 M11 5v14 M15 5v14 M19 5v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b class="rx-btn-t">Ver con rayos X</b></span></button>
+          <button class="btn btn--main rx-btn" type="button" id="rxBtn" aria-pressed="false" data-cur="Rayos X" data-probar="probalo" data-probar-lado="derecha"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M7 5v14 M11 5v14 M15 5v14 M19 5v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b class="rx-btn-t">Ver con rayos X</b></span></button>
         </div>
 
         <aside class="rx-med" aria-labelledby="rxMedT">
@@ -629,7 +629,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js" defer></script>
-  <script src="assets/js/areas.js?v=5" defer></script>
+  <script src="assets/js/areas.js?v=6" defer></script>
   <script src="assets/js/web.js?v=2" defer></script>
 </body>
 </html>

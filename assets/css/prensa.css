@@ -362,11 +362,15 @@ ins.mano, .mano { text-decoration: none; font-family: var(--hand); font-weight: 
 .js .col:not(.is-firmada) .col-ella { clip-path: inset(-30% 100% -40% -5%); transition-delay: 0s; transition-duration: .3s; }
 .col-txt { margin: .7rem 0 0; font: 400 1rem/1.52 var(--serif); }
 .col-acc { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem; }
+/* un botón de verdad: relleno, con el ícono de intercambio */
 .col-btn {
-  padding: .65rem 1rem; border: 1.5px solid var(--tinta); border-radius: 999px; background: none; cursor: pointer;
-  font: 700 .8rem/1 Archivo, sans-serif; transition: background .25s, color .25s;
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .72rem 1.1rem; border: 1.5px solid var(--tinta); border-radius: 999px; background: var(--tinta); color: var(--diario); cursor: pointer;
+  font: 700 .82rem/1 Archivo, sans-serif; transition: background .25s, color .25s;
 }
-.col-btn:hover, .col-btn[aria-pressed="true"] { background: var(--tinta); color: var(--diario); }
+.col-btn svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .45s cubic-bezier(.3, .7, .2, 1); }
+.col-btn:hover, .col-btn[aria-pressed="true"] { background: transparent; color: var(--tinta); }
+.col-btn[aria-pressed="true"] svg { rotate: 180deg; }
 html:not(.js) .col-btn { display: none; }
 .col-mano { rotate: -3deg; font: 700 1.3rem/1 var(--hand); color: var(--red); }
 
