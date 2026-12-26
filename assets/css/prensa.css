@@ -460,7 +460,8 @@ html:not(.js) .col-btn { display: none; }
   }
   .nota--tapa .nota-t { font-size: clamp(2.2rem, 10.5vw, 3rem); }
   .nota-baj--cols { columns: 1; }
-  .nota--tapa .nota-ls { grid-template-columns: minmax(0, 1fr); }
+  .nota--tapa .nota-ls { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-block: 1.8rem; font-size: .8rem; }
+  .nota--tapa .nota-baj { margin-top: 1.4rem; font-size: 1.36rem; line-height: 1.5; }
   .rec-in { grid-template-columns: minmax(0, 1fr); padding: 0; border: 0; }
   .buzon { rotate: none; }
   .nota-pag { display: block; position: absolute; right: 1.1rem; bottom: 1.1rem; font: 600 .66rem/1 Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }

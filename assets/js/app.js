@@ -210,6 +210,52 @@
   });
 
   /* ------------------------------------------------------------------ *
+   * Listas plegadas en el celular (el CSS sólo las pliega hasta 860px).
+   * Sin JS no hay botón y se ve todo. Al cerrar, el botón queda donde
+   * estaba el dedo en vez de perderse hacia arriba.
+   * ------------------------------------------------------------------ */
+  document.querySelectorAll('.mas').forEach((boton) => {
+    const lista = document.getElementById(boton.getAttribute('aria-controls'));
+    if (!lista) return;
+    lista.classList.add('plegado');
+    boton.hidden = false;
+    boton.addEventListener('click', () => {
+      const antes = boton.getBoundingClientRect().top;
+      const cerrado = lista.classList.toggle('plegado');
+      boton.setAttribute('aria-expanded', String(!cerrado));
+      boton.firstElementChild.textContent = cerrado ? boton.dataset.abrir : boton.dataset.cerrar;
+      if (cerrado) scrollBy({ top: boton.getBoundingClientRect().top - antes, behavior: 'instant' });
+    });
+  });
+
+  /* ------------------------------------------------------------------ *
+   * Entrar con ancla (index.html#medios): las tipografías llegan después
+   * del salto y corren todo. Cuando está todo cargado, cae en su lugar,
+   * salvo que la persona ya se haya movido o esté volviendo atrás.
+   * ------------------------------------------------------------------ */
+  const destino = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  const [entrada] = performance.getEntriesByType('navigation');
+  if (destino && (!entrada || entrada.type !== 'back_forward')) {
+    let seMovio = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) =>
+      addEventListener(ev, () => { seMovio = true; }, { once: true, passive: true }));
+    const cargada = new Promise((ok) => {
+      if (document.readyState === 'complete') ok();
+      else addEventListener('load', ok, { once: true });
+    });
+    // sin desplazamiento suave mientras se acomoda: competiría con la corrección
+    root.style.scrollBehavior = 'auto';
+    const caer = () => {
+      if (!seMovio && Math.abs(destino.getBoundingClientRect().top) > 2) destino.scrollIntoView({ block: 'start' });
+    };
+    cargada.then(() => document.fonts.ready).then(() => {
+      caer();
+      setTimeout(caer, 150);
+      setTimeout(() => { caer(); root.style.scrollBehavior = ''; }, 600);
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
    * Al volver a la pestaña el navegador deja los videos pausados
    * ------------------------------------------------------------------ */
   document.addEventListener('visibilitychange', () => {

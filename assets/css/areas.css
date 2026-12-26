@@ -602,10 +602,19 @@ html:not(.js) .sumar { display: none; }
 /* ================================ CIERRE =================================== */
 /* ============================== SOBRE MÍ ===================================
    Una foto sobre la mesa, antes del cierre. */
-.s-yo { position: relative; z-index: 2; padding-block: clamp(2.4rem, 5vw, 3.6rem); background: var(--mesa); color: var(--cream); }
+.s-yo { position: relative; z-index: 2; padding-block: clamp(2.4rem, 5vw, 3.6rem); color: var(--cream);
+  background:
+    radial-gradient(90% 120% at 82% 0%, rgba(255, 216, 170, .15), transparent 70%),
+    radial-gradient(110% 120% at 0% 100%, rgba(20, 8, 2, .3), transparent 62%),
+    repeating-linear-gradient(177.6deg, transparent 0 13px, rgba(30, 12, 3, .14) 13px 14px, transparent 14px 31px, rgba(255, 214, 170, .05) 31px 32px),
+    var(--mesa);
+}
 .s-yo-in { display: flex; align-items: center; justify-content: center; gap: clamp(1.4rem, 3.5vw, 2.8rem); }
 .s-yo-foto { flex: none; width: clamp(6rem, 11vw, 8.5rem); height: auto; padding: .45rem .45rem 1.5rem; background: #F6F0E2; rotate: -4deg; box-shadow: var(--shadow-m); object-view-box: inset(4% 27% 46% 23%); }
 .s-yo-t { margin: 0; max-width: 29ch; font-size: clamp(1.1rem, 1rem + .6vw, 1.45rem); line-height: 1.35; font-weight: 600; }
+.s-yo-t a { display: block; margin-top: .7rem; font-size: 1rem; font-weight: 500; line-height: 1.4; text-underline-offset: .2em; }
+.s-yo-t a:hover { color: #F3C79C; }
+.s-yo-t a:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
 @media (max-width: 860px) {
   .s-yo-in { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-content: start; }
   .s-yo-in .btn { grid-column: 1 / -1; justify-self: start; }

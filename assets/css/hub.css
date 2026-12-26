@@ -397,7 +397,9 @@
 /* ============================ EL SOBRE, ABAJO ============================== */
 .sobre-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
 .s-sobre .head { margin-bottom: 0; }
-.s-medio { margin-bottom: clamp(2.6rem, 4vw, 3.4rem); }
+/* el aviso para medios: en dos renglones, para que entre en la columna del texto */
+.sobre-txt .pase { display: inline-grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1.4rem; margin-top: clamp(1.8rem, 3vw, 2.4rem); }
+.sobre-txt .pase i { grid-column: 2; grid-row: 1 / span 2; }
 /* «dónde» va en la primera línea: en Anton la tilde de una mayúscula de la segunda línea se mete en la letra de arriba */
 .s-sobre .head-t { font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
 .carta-sobre {
@@ -438,7 +440,7 @@
 
 @media (max-width: 860px) {
   .sobre-grid { grid-template-columns: minmax(0, 1fr); }
-  .s-sobre .head-t { font-size: clamp(2.2rem, 9.4vw, 4.2rem); }
+  .s-sobre .head-t { font-size: clamp(2.2rem, 9.4vw, 4.2rem); line-height: 1.16; }
   .cs-pasos li { font-size: .98rem; }
 }
 
