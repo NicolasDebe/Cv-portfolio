@@ -600,6 +600,17 @@ html:not(.js) .sumar { display: none; }
 .faq-a a { color: var(--wood-deep); font-weight: 700; }
 
 /* ================================ CIERRE =================================== */
+/* ============================== SOBRE MÍ ===================================
+   Una foto sobre la mesa, antes del cierre. */
+.s-yo { position: relative; z-index: 2; padding-block: clamp(2.4rem, 5vw, 3.6rem); background: var(--mesa); color: var(--cream); }
+.s-yo-in { display: flex; align-items: center; justify-content: center; gap: clamp(1.4rem, 3.5vw, 2.8rem); }
+.s-yo-foto { flex: none; width: clamp(6rem, 11vw, 8.5rem); height: auto; padding: .45rem .45rem 1.5rem; background: #F6F0E2; rotate: -4deg; box-shadow: var(--shadow-m); object-view-box: inset(4% 27% 46% 23%); }
+.s-yo-t { margin: 0; max-width: 29ch; font-size: clamp(1.1rem, 1rem + .6vw, 1.45rem); line-height: 1.35; font-weight: 600; }
+@media (max-width: 860px) {
+  .s-yo-in { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-content: start; }
+  .s-yo-in .btn { grid-column: 1 / -1; justify-self: start; }
+}
+
 .s-end { padding-bottom: 2rem; }
 .s-end-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 2rem; align-items: end; }
 .s-end-t { margin: 0; font-size: clamp(3.4rem, 10.5vw, 10rem); line-height: .86; display: inline-block; white-space: nowrap; transform-origin: 0 100%; }

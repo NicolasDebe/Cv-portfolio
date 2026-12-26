@@ -23,9 +23,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="media/posters/todos-todos-todos.jpg" />
 
-  <link rel="stylesheet" href="assets/css/style.css?v=12" />
-  <link rel="stylesheet" href="assets/css/areas.css?v=4" />
-  <link rel="stylesheet" href="assets/css/hub.css?v=3" />
+  <link rel="stylesheet" href="assets/css/style.css?v=13" />
+  <link rel="stylesheet" href="assets/css/areas.css?v=5" />
+  <link rel="stylesheet" href="assets/css/hub.css?v=4" />
   <!-- no se pinta hasta tener la mesa: la transición entre páginas la necesita -->
   <link rel="expect" href="#top" blocking="render" />
 
@@ -88,7 +88,7 @@
       <a href="#sobre">Diagnóstico</a>
       <a href="#preguntas">Preguntas</a>
       <a class="nav-x" href="#pedido">Pedido</a>
-      <a class="nav-x" href="index.html">CV</a>
+      <a class="nav-x" href="index.html">Sobre mí</a>
     </div>
     <div class="nav-acc">
       <button class="nav-areas tag" id="navAreas" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Áreas</button>
@@ -272,6 +272,7 @@
        02 · EL SOBRE · el diagnóstico, para empezar sin elegir
        =================================================================== -->
   <section class="block block--cream s-sobre" id="sobre" aria-labelledby="sobreT">
+    <div class="wrap s-medio"><a class="pase pase--prensa" href="index.html#medios"><span class="tag">¿Sos de un medio?</span><b>No armes un pedido: mirá mi trabajo</b><i aria-hidden="true">→</i></a></div>
     <div class="wrap sobre-grid">
       <div class="head">
         <span class="head-k tag"><i></i> Diagnóstico</span>
@@ -367,6 +368,16 @@
           <div class="faq-a"><p>Te llega a WhatsApp con todo lo que marcaste. Lo leo, te respondo para charlarlo y con eso te paso una propuesta. Hasta que no la aceptás, no hay ningún compromiso.</p></div>
         </details>
       </div>
+    </div>
+  </section>
+
+  <!-- quién lo hace: una sola vez por página, antes del cierre -->
+  <section class="s-yo" aria-label="Sobre mí">
+    <div class="wrap s-yo-in">
+      <img class="s-yo-foto" src="media/nicolas-avatar.jpg" width="360" height="360" alt="Nicolás Debé" loading="lazy" />
+      <p class="s-yo-t">Soy Nicolás Debé. Escribo prensa para instituciones de Mendoza, y lo que me pidas lo hago yo.</p>
+      <a class="btn btn--main" href="index.html"><span>Sobre mí
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7v-4H4v-6h9z"/></svg></span></a>
     </div>
   </section>
 

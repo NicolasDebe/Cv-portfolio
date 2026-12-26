@@ -149,113 +149,11 @@
   function frenar(v) { if (v) { v.pause(); } }
 
   /* ------------------------------------------------------------------ *
-   * Recorrer la pieza con el eje X del mouse.
-   * Mientras se mueve, va cuadro a cuadro; si se queda quieto, sigue sola.
+   * Historias. En celular se deslizan: la que queda centrada se enciende
+   * y los puntos marcan dónde estás. En compu están todas a la vista: el
+   * video arranca al pasar el mouse o llegar con el teclado.
    * ------------------------------------------------------------------ */
-  function hacerRecorrible(caja, video, barraProgreso) {
-    if (!video || !punteroFino) return;
-    let reloj = null;
-
-    caja.addEventListener('pointerenter', () => {
-      caja.classList.add('playing');
-      video.classList.add('ready');
-      if (!quieto) reproducir(video);
-    });
-
-    caja.addEventListener('pointermove', (ev) => {
-      if (quieto || !video.duration || !isFinite(video.duration)) return;
-      const r = caja.getBoundingClientRect();
-      const razon = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width));
-      video.pause();
-      video.currentTime = video.duration * razon;
-      if (barraProgreso) barraProgreso.style.width = `${razon * 100}%`;
-
-      clearTimeout(reloj);
-      reloj = setTimeout(() => reproducir(video), 520);
-    });
-
-    caja.addEventListener('pointerleave', () => {
-      clearTimeout(reloj);
-      caja.classList.remove('playing');
-      video.classList.remove('ready');
-      frenar(video);
-      video.currentTime = 0;
-      if (barraProgreso) barraProgreso.style.width = '0%';
-    });
-  }
-
-  document.querySelectorAll('[data-scrub]').forEach((caja) => {
-    hacerRecorrible(caja, caja.querySelector('video'), null);
-  });
-
-  /* ------------------------------------------------------------------ *
-   * Caso: el día visible manda sobre el teléfono.
-   * Se calcula por scroll (no por cruces) para que no se desincronice
-   * al saltar con un ancla o con el teclado.
-   * ------------------------------------------------------------------ */
-  const pasos = [...document.querySelectorAll('.step')];
-  const slides = [...document.querySelectorAll('.slide')];
-  const telefono = document.getElementById('phone');
-  const barraScrub = document.getElementById('scrubBar');
-
-  if (pasos.length && slides.length) {
-    let actual = -1;
-
-    function mostrar(i) {
-      if (i === actual) return;
-      actual = i;
-      pasos.forEach((p, n) => p.classList.toggle('on', n === i));
-      slides.forEach((s, n) => {
-        const encendida = n === i;
-        s.classList.toggle('on', encendida);
-        const v = s.querySelector('video');
-        if (!v) return;
-        if (encendida && !quieto) { v.classList.add('ready'); reproducir(v); }
-        else { frenar(v); v.classList.remove('ready'); }
-      });
-    }
-
-    function elegir() {
-      const medio = window.innerHeight / 2;
-      let mejor = 0, dist = Infinity;
-      pasos.forEach((p, n) => {
-        const r = p.getBoundingClientRect();
-        const d = Math.abs(r.top + r.height / 2 - medio);
-        if (d < dist) { dist = d; mejor = n; }
-      });
-      mostrar(mejor);
-    }
-    // El scroll ya llega a lo sumo una vez por cuadro: medir cinco cajas ahí es barato.
-    window.addEventListener('scroll', elegir, { passive: true });
-    window.addEventListener('resize', elegir, { passive: true });
-    elegir();
-
-    // el teléfono también se recorre con el mouse
-    if (telefono) {
-      let reloj = null;
-      telefono.addEventListener('pointermove', (ev) => {
-        const v = slides[actual] && slides[actual].querySelector('video');
-        if (!v || quieto || !v.duration || !isFinite(v.duration)) return;
-        const r = telefono.getBoundingClientRect();
-        const razon = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width));
-        v.pause();
-        v.currentTime = v.duration * razon;
-        if (barraScrub) barraScrub.style.width = `${razon * 100}%`;
-        clearTimeout(reloj);
-        reloj = setTimeout(() => reproducir(v), 520);
-      });
-      telefono.addEventListener('pointerleave', () => {
-        clearTimeout(reloj);
-        const v = slides[actual] && slides[actual].querySelector('video');
-        if (v && !quieto) reproducir(v);
-      });
-    }
-  }
-
-  /* ------------------------------------------------------------------ *
-   * Celular: historias deslizables.
-   * La que queda centrada se enciende; los puntos marcan dónde estás.
-   * ------------------------------------------------------------------ */
+  const enFila = window.matchMedia('(min-width: 1024px)');
   document.querySelectorAll('[data-rail]').forEach((riel) => {
     const pista = riel.querySelector('[data-rail-track]');
     const puntos = riel.querySelector('[data-rail-dots]');
@@ -289,7 +187,17 @@
       bolitas.forEach((b, n) => b.classList.toggle('on', n === i));
     }
 
+    historias.forEach((h, n) => {
+      const prender = () => { if (enFila.matches) encender(n); };
+      const apagar = () => { if (enFila.matches) encender(-1); };
+      h.addEventListener('pointerenter', prender);
+      h.addEventListener('focus', prender);
+      h.addEventListener('pointerleave', apagar);
+      h.addEventListener('blur', apagar);
+    });
+
     const observador = new IntersectionObserver((entradas) => {
+      if (enFila.matches) return;
       entradas.forEach((e) => {
         if (e.isIntersecting && e.intersectionRatio > 0.6) {
           encender(historias.indexOf(e.target));
@@ -298,7 +206,7 @@
     }, { root: pista, threshold: [0.6, 0.9] });
 
     historias.forEach((h) => observador.observe(h));
-    encender(0);
+    if (!enFila.matches) encender(0);
   });
 
   /* ------------------------------------------------------------------ *
@@ -306,6 +214,6 @@
    * ------------------------------------------------------------------ */
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible' || quieto) return;
-    document.querySelectorAll('.slide.on video, .story.live video').forEach(reproducir);
+    document.querySelectorAll('.story.live video').forEach(reproducir);
   });
 })();
