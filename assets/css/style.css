@@ -243,7 +243,10 @@ button { font: inherit; color: inherit; }
 /* volanta con datos, como la línea de fecha de un diario */
 .hero-kick { color: var(--cyan); margin: 0 0 1.1rem; }
 .hero-kick span { opacity: .45; margin-inline: .5rem; }
-@media (max-width: 860px) { .hero-kick { letter-spacing: .08em; } .hero-kick span { margin-inline: .25rem; } }
+.hero-kick b { font-weight: inherit; white-space: nowrap; }
+/* donde no entra en un renglón: nombre arriba, carrera entera abajo */
+@media (max-width: 1240px) { .hero-kick b { display: block; margin-top: .3rem; } .hero-kick span { display: none; } }
+@media (max-width: 860px) { .hero-kick { letter-spacing: .1em; } }
 
 .hero-title { margin: 0; font-size: clamp(3.1rem, 8.4vw, 6.4rem); }
 /* line-height .88 deja el cajón más bajo que el alto de mayúscula de Anton:
